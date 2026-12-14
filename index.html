@@ -271,6 +271,7 @@
       <nav class="hidden xl:flex items-center gap-5 text-[11px] uppercase tracking-widest font-semibold text-ivory-200/80">
         <a href="#living-mandala" class="hover:text-temple-400 transition">Mandala</a>
         <a href="#inscribe-offering" class="hover:text-temple-400 transition">Inscribe</a>
+        <a href="#darsana-gallery" class="hover:text-temple-400 transition">Darśana</a>
         <a href="#chronicle-timeline" class="hover:text-temple-400 transition">Chronicle</a>
         <a href="#digital-library" class="hover:text-temple-400 transition">Works</a>
       </nav>
@@ -307,6 +308,7 @@
       </div>
       <a href="#living-mandala" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-cosmic-800 text-ivory-100">Sacred Mandala Explorer</a>
       <a href="#inscribe-offering" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-cosmic-800 text-ivory-100">Inscribe Your Offering</a>
+      <a href="#darsana-gallery" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-cosmic-800 text-ivory-100">Sacred Darśana Gallery</a>
       <a href="#chronicle-timeline" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-cosmic-800 text-ivory-100">Chronicle (1937–2006)</a>
       <a href="#digital-library" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-cosmic-800 text-ivory-100">Seminal Works &amp; Books</a>
       <button onclick="downloadStandaloneHtml(); toggleMobileMenu();" class="w-full text-left py-2 px-3 rounded-lg bg-cosmic-800 text-temple-400 font-semibold text-xs">
@@ -475,9 +477,12 @@
             <!-- Optional Local Photo Placement -->
             <div class="mt-4 pt-3 border-t border-ivory-100/10 flex items-center justify-center gap-2">
               <label class="cursor-pointer px-3.5 py-1.5 rounded-xl bg-cosmic-800 hover:bg-cosmic-700 border border-ivory-100/15 text-xs text-ivory-200 flex items-center gap-1.5 transition">
-                <span>🖼️ Place Portrait Photo</span>
+                <span>🖼️ Upload Portrait</span>
                 <input type="file" id="portraitFileInput" accept="image/*" class="hidden" onchange="handlePortraitFile(event)" />
               </label>
+              <a href="#darsana-gallery" class="px-3 py-1.5 rounded-xl bg-cosmic-800 hover:bg-cosmic-700 border border-temple-400/30 text-xs text-temple-400 transition">
+                Darśana Photos
+              </a>
               <button id="clearPortraitBtn" onclick="clearPortraitFile()" class="hidden px-3 py-1.5 rounded-xl bg-cosmic-800 text-xs text-lotus-400 hover:text-lotus-300 border border-ivory-100/10">
                 Reset
               </button>
@@ -524,7 +529,7 @@
       <div class="glass-panel rounded-2xl p-4 mb-8 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-2">
           <button onclick="setPillarFilter('ALL')" data-pillar="ALL" class="pillar-btn px-3.5 py-2 rounded-xl bg-ivory-50 text-cosmic-950 text-xs font-bold transition">
-            All Orbits (<span id="countAll">18</span>)
+            All Orbits (<span id="countAll">0</span>)
           </button>
           <button onclick="setPillarFilter('Bhakti & Guru-Nishtha')" data-pillar="Bhakti & Guru-Nishtha" class="pillar-btn px-3.5 py-2 rounded-xl bg-cosmic-800 text-temple-400 border border-temple-400/30 hover:bg-temple-500/15 text-xs font-bold transition flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-temple-400"></span>
@@ -634,39 +639,40 @@
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-ivory-100/10">
               <span id="readerPillarBadge" class="px-3 py-1 rounded-full text-xs font-bold border bg-temple-500/20 text-temple-400 border-temple-400/40">
-                🪷 Bhakti &amp; Guru-Nishtha
+                🪷 Sacred Sanctuary
               </span>
               <span id="readerLanguageBadge" class="text-xs font-semibold text-ivory-200/70 bg-cosmic-900 px-3 py-1 rounded-full border border-ivory-100/10">
-                English
+                Awaiting First Offering
               </span>
             </div>
 
             <h3 id="readerAuthorName" class="font-display text-2xl font-bold text-ivory-50">
-              Dr. Subhashish Chatterjee
+              The Mandala Awaits Your Homage
             </h3>
-            <p id="readerSpiritualName" class="text-xs font-bold uppercase tracking-wider text-temple-400 mt-0.5">
-              Sripada Sevaka Das
-            </p>
+            <p id="readerSpiritualName" class="hidden text-xs font-bold uppercase tracking-wider text-temple-400 mt-0.5"></p>
             <p id="readerLocation" class="text-xs text-ivory-200/70 mt-1 mb-5">
-              Kolkata, India • Quantum Star
+              Inscribe the first offering below to ignite the first star-lotus on the Mandala
             </p>
 
             <div class="bg-cosmic-900/80 border border-ivory-100/10 rounded-2xl p-5 max-h-64 overflow-y-auto">
               <p id="readerMessageBody" class="font-serif text-lg sm:text-xl text-ivory-100 leading-relaxed whitespace-pre-line">
-                “Working alongside you at the Bhaktivedanta Institute in Kolkata transformed how I viewed chemistry and consciousness...”
+                “Offer your heartfelt prayer, remembrance, or Vyāsa-Pūjā homage to His Holiness Bhaktisvarupa Damodara Swami below. Each submission illuminates a new lotus upon this sacred yantra.”
               </p>
             </div>
           </div>
 
           <!-- Reader Footer Actions -->
-          <div class="mt-6 pt-4 border-t border-ivory-100/10 flex flex-wrap items-center justify-between gap-3">
+          <div id="readerActionsBar" class="hidden mt-6 pt-4 border-t border-ivory-100/10 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
               <button onclick="offerPushpanjaliToCurrent()" class="px-4 py-2 rounded-xl bg-lotus-500/15 hover:bg-lotus-500/25 border border-lotus-400/40 text-lotus-400 text-xs font-bold flex items-center gap-1.5 transition active:scale-95">
                 <span>🌺 Offer Puṣpāñjali</span>
-                <span id="readerPushpanjaliCount" class="px-2 py-0.5 rounded-full bg-cosmic-950 text-ivory-50">48</span>
+                <span id="readerPushpanjaliCount" class="px-2 py-0.5 rounded-full bg-cosmic-950 text-ivory-50">1</span>
               </button>
               <button onclick="copyCurrentOfferingText()" class="px-3 py-2 rounded-xl bg-cosmic-800 hover:bg-cosmic-700 border border-ivory-100/15 text-ivory-200 text-xs font-semibold transition">
                 Copy
+              </button>
+              <button onclick="promptDeleteCurrentOffering()" class="px-3 py-2 rounded-xl bg-cosmic-800 hover:bg-rose-950/70 border border-ivory-100/10 hover:border-lotus-400/40 text-ivory-200/70 hover:text-lotus-400 text-xs font-semibold transition" title="Admin: Remove offering">
+                Delete
               </button>
             </div>
 
@@ -678,6 +684,13 @@
                 &rarr;
               </button>
             </div>
+          </div>
+
+          <!-- Empty State Call-to-Action -->
+          <div id="readerEmptyCta" class="mt-6 pt-4 border-t border-ivory-100/10 flex justify-end">
+            <button onclick="scrollToInscribe()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-temple-500 to-temple-600 hover:from-temple-400 hover:to-temple-500 text-cosmic-950 text-xs font-bold shadow-gold-halo transition">
+              Inscribe First Offering &darr;
+            </button>
           </div>
         </div>
 
@@ -721,11 +734,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-ivory-200 mb-1.5">Your Name *</label>
-              <input type="text" name="name" required placeholder="e.g., Dr. Radhakrishna Das" class="draft-field w-full px-4 py-3 rounded-xl bg-cosmic-900/90 border border-ivory-100/15 focus:border-temple-400 focus:outline-none text-sm text-ivory-50" />
+              <input type="text" name="name" required placeholder="e.g., Bijay Kumar" class="draft-field w-full px-4 py-3 rounded-xl bg-cosmic-900/90 border border-ivory-100/15 focus:border-temple-400 focus:outline-none text-sm text-ivory-50" />
             </div>
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-ivory-200 mb-1.5">Spiritual / Initiated Name (Optional)</label>
-              <input type="text" name="spiritualName" placeholder="e.g., Bhakti Vijnana Das" class="draft-field w-full px-4 py-3 rounded-xl bg-cosmic-900/90 border border-ivory-100/15 focus:border-temple-400 focus:outline-none text-sm text-ivory-50" />
+              <input type="text" name="spiritualName" placeholder="e.g., Vishal Das" class="draft-field w-full px-4 py-3 rounded-xl bg-cosmic-900/90 border border-ivory-100/15 focus:border-temple-400 focus:outline-none text-sm text-ivory-50" />
             </div>
           </div>
 
@@ -762,6 +775,7 @@
               <label class="block text-xs font-bold uppercase tracking-wider text-ivory-200 mb-1.5">Language</label>
               <select name="language" class="draft-field w-full px-3.5 py-3 rounded-xl bg-cosmic-900/90 border border-ivory-100/15 focus:border-temple-400 focus:outline-none text-sm text-ivory-50">
                 <option value="English">English</option>
+                <option value="Telugu">Telugu (తెలుగు)</option>
                 <option value="Meitei / Manipuri">Meitei / Manipuri (মৈতৈলোন্)</option>
                 <option value="Sanskrit">Sanskrit (संस्कृतम्)</option>
                 <option value="Hindi">Hindi (हिन्दी)</option>
@@ -785,6 +799,46 @@
             </button>
           </div>
         </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3B. SACRED DARŚANA PHOTO GALLERY -->
+  <section id="darsana-gallery" class="relative z-10 py-16 sm:py-24 border-t border-ivory-100/10 bg-cosmic-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-temple-400">
+            Visual Remembrance &amp; Archival Darśana
+          </span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-ivory-50 mt-1">
+            Sacred Darśana of Sripada Maharaja
+          </h2>
+          <p class="text-sm sm:text-base text-ivory-200/75 mt-1.5 max-w-2xl">
+            Click any portrait to meditate on the moment in full view, set it as your Sanctuary Altar medallion, or upload your own treasured archival photos into your GitHub repository’s <code class="text-temple-400 bg-cosmic-800 px-1.5 py-0.5 rounded">photos/</code> folder.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="filterGalleryCategory('ALL')" data-gcat="ALL" class="gallery-cat-btn px-3.5 py-2 rounded-full bg-temple-500 text-cosmic-950 text-xs font-bold transition">
+            All Darśana (6)
+          </button>
+          <button onclick="filterGalleryCategory('Sacred Portraits')" data-gcat="Sacred Portraits" class="gallery-cat-btn px-3.5 py-2 rounded-full bg-cosmic-800 text-ivory-200 border border-ivory-100/15 hover:border-temple-400/40 text-xs font-bold transition">
+            Sacred Portraits
+          </button>
+          <button onclick="filterGalleryCategory('Science & Congresses')" data-gcat="Science & Congresses" class="gallery-cat-btn px-3.5 py-2 rounded-full bg-cosmic-800 text-ivory-200 border border-ivory-100/15 hover:border-temple-400/40 text-xs font-bold transition">
+            Science &amp; Congresses
+          </button>
+          <button onclick="filterGalleryCategory('Manipur & Kirtan')" data-gcat="Manipur & Kirtan" class="gallery-cat-btn px-3.5 py-2 rounded-full bg-cosmic-800 text-ivory-200 border border-ivory-100/15 hover:border-temple-400/40 text-xs font-bold transition">
+            Manipur &amp; Kīrtana
+          </button>
+        </div>
+      </div>
+
+      <!-- Gallery Cards Grid -->
+      <div id="darsanaGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
       </div>
     </div>
   </section>
@@ -876,24 +930,141 @@
     </div>
   </div>
 
+  <!-- DARSANA PHOTO LIGHTBOX MODAL -->
+  <div id="darsanaLightboxModal" class="hidden fixed inset-0 z-50 bg-cosmic-950/90 backdrop-blur-lg flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-3xl w-full p-5 sm:p-7 shadow-2xl relative">
+      <button onclick="closeDarsanaLightbox()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-cosmic-900/90 hover:bg-cosmic-700 border border-ivory-100/20 text-ivory-100 flex items-center justify-center font-bold">
+        ✕
+      </button>
+      <div class="rounded-2xl overflow-hidden bg-cosmic-950 border border-temple-400/30 aspect-[16/10] flex items-center justify-center relative">
+        <img id="lightboxPhotoImg" src="" alt="" class="w-full h-full object-contain" />
+      </div>
+      <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span id="lightboxPhotoMeta" class="text-[11px] font-bold uppercase tracking-widest text-temple-400"></span>
+          <h3 id="lightboxPhotoTitle" class="font-display text-xl sm:text-2xl font-bold text-ivory-50 mt-0.5"></h3>
+          <p id="lightboxPhotoCaption" class="text-xs sm:text-sm text-ivory-200/80 mt-1 leading-relaxed"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="setLightboxPhotoAsAltar()" class="px-4 py-2.5 rounded-xl bg-temple-500 hover:bg-temple-400 text-cosmic-950 text-xs font-bold shadow-gold-halo transition">
+            🪔 Set on Altar
+          </button>
+          <button onclick="stepLightboxPhoto(-1)" class="w-9 h-9 rounded-xl bg-cosmic-800 hover:bg-cosmic-700 border border-ivory-100/15 text-ivory-100 font-bold">&larr;</button>
+          <button onclick="stepLightboxPhoto(1)" class="w-9 h-9 rounded-xl bg-cosmic-800 hover:bg-cosmic-700 border border-ivory-100/15 text-ivory-100 font-bold">&rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN DELETE OFFERING MODAL (No browser alert/confirm used) -->
+  <div id="adminDeleteModal" class="hidden fixed inset-0 z-50 bg-cosmic-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative space-y-4">
+      <button onclick="closeAdminDeleteModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cosmic-800 hover:bg-cosmic-700 text-ivory-100 flex items-center justify-center text-xs font-bold">
+        ✕
+      </button>
+      <span class="text-xs font-bold uppercase tracking-widest text-lotus-400">Sanctuary Moderation</span>
+      <h3 class="font-display text-xl font-bold text-ivory-50">Remove Offering from Mandala</h3>
+      <p id="deleteTargetSummary" class="text-xs text-ivory-200/80 leading-relaxed"></p>
+      <div>
+        <label class="block text-[11px] font-bold uppercase tracking-wider text-ivory-200 mb-1.5">Enter Admin Passcode</label>
+        <input id="adminPasscodeInput" type="password" placeholder="Enter passcode (default: 108)" class="w-full px-3.5 py-2.5 rounded-xl bg-cosmic-900 border border-ivory-100/15 focus:border-lotus-400 focus:outline-none text-sm text-ivory-50" />
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closeAdminDeleteModal()" class="px-4 py-2 rounded-xl bg-cosmic-800 text-ivory-200 text-xs font-semibold">
+          Cancel
+        </button>
+        <button type="button" onclick="confirmDeleteCurrentOffering()" class="px-4 py-2 rounded-xl bg-lotus-600 hover:bg-lotus-500 text-white text-xs font-bold shadow-lg transition">
+          Confirm Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =========================================================================
     // CLOUD SYNC CONFIGURATION (Paste your own Firebase web config below when
     // hosting on GitHub Pages so all visitors worldwide share live offerings)
     // =========================================================================
     const PUBLIC_FIREBASE_CONFIG = {
-        apiKey: "AIzaSyDxwQeOoFJn2rTdvB4yU1D8o3nSHIjhLl0",
-  authDomain: "sripada-maharaja-mandala.firebaseapp.com",
-  projectId: "sripada-maharaja-mandala",
-  storageBucket: "sripada-maharaja-mandala.firebasestorage.app",
-  messagingSenderId: "742665947275",
-  appId: "1:742665947275:web:4fc7bfd89eab235c57ec8e",
-  measurementId: "G-958F4ZQJ0B"
+      apiKey: "AIzaSyDxwQeOoFJn2rTdvB4yU1D8o3nSHIjhLl0",
+      authDomain: "sripada-maharaja-mandala.firebaseapp.com",
+      projectId: "sripada-maharaja-mandala",
+      storageBucket: "sripada-maharaja-mandala.firebasestorage.app",
+      messagingSenderId: "742665947275",
+      appId: "1:742665947275:web:4fc7bfd89eab235c57ec8e",
+      measurementId: "G-958F4ZQJ0B"
     };
+
+    // Change this passcode to your own private admin PIN before pushing to GitHub
+    const ADMIN_PASSCODE = "108";
+
+    // Curated Darśana Photos (loads from local photos/ folder if added to your repo, with Wikimedia/archival fallbacks)
+    const darsanaPhotos = [
+      {
+        id: 'photo-1',
+        title: 'His Holiness Bhaktisvarupa Damodara Swami',
+        year: 'Portrait',
+        location: 'Bhaktivedanta Institute',
+        category: 'Sacred Portraits',
+        localPath: 'photos/maharaj-portrait-1.jpg',
+        fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Bhaktisvarupa_Damodara_Swami.jpg/640px-Bhaktisvarupa_Damodara_Swami.jpg',
+        caption: 'Sripada Maharaja radiating gentle compassion, scholarly clarity, and unwavering devotion to Srila Prabhupada.'
+      },
+      {
+        id: 'photo-2',
+        title: 'World Congress for the Synthesis of Science & Religion',
+        year: '1986 • Mumbai',
+        location: 'Mumbai, India',
+        category: 'Science & Congresses',
+        localPath: 'photos/maharaj-congress.jpg',
+        fallbackUrl: 'https://placehold.co/800x520/11182C/FBBF24?text=World+Congress+for+Synthesis+of+Science+%26+Religion+%281986%29',
+        caption: 'Convening Nobel Laureates, physicists, and spiritual leaders to explore consciousness and Vedantic wisdom.'
+      },
+      {
+        id: 'photo-3',
+        title: 'Ecstatic Manipuri Sankirtana & Pung Cholom',
+        year: '1990s • Imphal',
+        location: 'Manipur, India',
+        category: 'Manipur & Kirtan',
+        localPath: 'photos/maharaj-kirtan.jpg',
+        fallbackUrl: 'https://placehold.co/800x520/0E1426/34D399?text=Manipuri+Vaishnava+Sankirtana+%26+Ranganiketan',
+        caption: 'Leading traditional Manipuri kirtana and guiding the Ranganiketan cultural ambassadors around the world.'
+      },
+      {
+        id: 'photo-4',
+        title: 'Morning Walk Dialogues with Srila Prabhupada',
+        year: '1973 • Venice Beach',
+        location: 'Los Angeles, USA',
+        category: 'Sacred Portraits',
+        localPath: 'photos/maharaj-prabhupada.jpg',
+        fallbackUrl: 'https://placehold.co/800x520/11182C/FDE68A?text=Life+Comes+from+Life+%E2%80%A2+Morning+Walk+Dialogues',
+        caption: 'Discussing the origin of life and consciousness with His Divine Grace A. C. Bhaktivedanta Swami Prabhupada.'
+      },
+      {
+        id: 'photo-5',
+        title: 'Dialogue with Nobel Laureates',
+        year: '2004 • Kolkata',
+        location: 'Bhaktivedanta Institute, Kolkata',
+        category: 'Science & Congresses',
+        localPath: 'photos/maharaj-nobel.jpg',
+        fallbackUrl: 'https://placehold.co/800x520/0E1426/38BDF8?text=Seven+Nobel+Laureates+on+Science+%26+Spirituality',
+        caption: 'Engaging leading scientists on ethics, cosmology, and the spiritual dimension of human inquiry.'
+      },
+      {
+        id: 'photo-6',
+        title: 'Sri Radha-Kunda Samadhi Mandir Remembrance',
+        year: '2006 • Vrindavan',
+        location: 'Sri Radha-Kunda, Vraja',
+        category: 'Manipur & Kirtan',
+        localPath: 'photos/maharaj-radhakunda.jpg',
+        fallbackUrl: 'https://placehold.co/800x520/11182C/FB7185?text=Eternal+Absorption+at+Sri+Radha-Kunda',
+        caption: 'Sacred Samadhi Mandir at Sri Radha-Kunda where devotees gather annually to offer puspanjali and kirtana.'
+      }
+    ];
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'sripada-maharaja-mandala';
     let db = null;
@@ -901,488 +1072,373 @@
     let currentUser = null;
     let cloudSyncEnabled = false;
 
-    // 1. INITIAL DEVOTIONAL OFFERINGS ACROSS THE THREE ORBITS
-    const initialOfferings = [
-      {
-        id: 'seed-1',
-        name: "Dr. Subhashish Chatterjee",
-        spiritualName: "Sripada Sevaka Das",
-        city: "Kolkata",
-        country: "India",
-        pillar: "Science & Vedanta Synthesis",
-        symbol: "Quantum Star",
-        language: "English",
-        pushpanjali: 48,
-        createdAt: 1700000001000,
-        message: "Working alongside you at the Bhaktivedanta Institute in Kolkata transformed how I viewed chemistry and consciousness. You taught us that genuine scientific inquiry never diminishes wonder—it bows before the Supreme Creator."
-      },
-      {
-        id: 'seed-2',
-        name: "Yumnam Priyobrata Singh",
-        spiritualName: "Vraja Kishora Das",
-        city: "Imphal",
-        country: "India",
-        pillar: "Manipuri Heritage & Sankirtana",
-        symbol: "Manipuri Jasmine",
-        language: "Meitei / Manipuri",
-        pushpanjali: 64,
-        createdAt: 1700000002000,
-        message: "ইবুংঙো শ্রীপাদ মহারাজ, নহাক্কী মণিপুরী সংকীর্ত্তন অমসুং শ্রীমদ্ভাগবতকী মঙালনা ঐখোয়গী থম্মোয়বু লমজিংলি। Through Ranganiketan and your soulful kirtans, you carried the sacred fragrance of Manipur’s Bhakti culture to every corner of the globe."
-      },
-      {
-        id: 'seed-3',
-        name: "Dr. Elena Rostova",
-        spiritualName: "Radha Madhavi Devi Dasi",
-        city: "Berkeley",
-        country: "USA",
-        pillar: "Bhakti & Guru-Nishtha",
-        symbol: "Golden Lotus",
-        language: "English",
-        pushpanjali: 53,
-        createdAt: 1700000003000,
-        message: "Your unalloyed loyalty to Srila Prabhupada was the axis around which your entire life revolved. Even after hours of international symposiums with Nobel Laureates, you would sit with devotees and sing Hare Krishna with tears of pure Vraja-prema."
-      },
-      {
-        id: 'seed-4',
-        name: "Pandit Haridas Sharma",
-        spiritualName: "Bhakti Siddhanta Das",
-        city: "Vrindavan",
-        country: "India",
-        pillar: "Bhakti & Guru-Nishtha",
-        symbol: "Sacred Diya",
-        language: "Sanskrit",
-        pushpanjali: 41,
-        createdAt: 1700000004000,
-        message: "नमः सद्भक्तमणये मणिपुरोद्भवाय च। श्रीलप्रभुपादवाणीनां प्रचारनिरताय ते॥ At your samadhi mandir in Sri Radha-Kunda, we still feel your gentle, encouraging smile inspiring every aspiring scientist and devotee."
-      },
-      {
-        id: 'seed-5',
-        name: "Prof. Kenji Takahashi",
-        spiritualName: "Govinda Charan Das",
-        city: "Tokyo",
-        country: "Japan",
-        pillar: "Science & Vedanta Synthesis",
-        symbol: "Quantum Star",
-        language: "English",
-        pushpanjali: 37,
-        createdAt: 1700000005000,
-        message: "Your dialogues in Life Comes from Life gave me the courage as a molecular biologist to speak openly about consciousness and purpose. Thank you for building a bridge of respect between laboratory rigor and Vedantic wisdom."
-      },
-      {
-        id: 'seed-6',
-        name: "Ningombam Sunita Devi",
-        spiritualName: "Lalita Sundari Devi Dasi",
-        city: "Toubul, Bishnupur",
-        country: "India",
-        pillar: "Manipuri Heritage & Sankirtana",
-        symbol: "Golden Lotus",
-        language: "Hindi",
-        pushpanjali: 59,
-        createdAt: 1700000006000,
-        message: "तौबुल की पवित्र भूमि से निकलकर आपने पूरे विश्व में श्रील प्रभुपाद और भगवान श्रीकृष्ण के नाम का प्रकाश फैलाया। आपके द्वारा स्थापित विद्यालय और संकीर्तन परंपरा हमारी आने वाली पीढ़ियों के लिए अमूल्य धरोहर हैं।"
-      }
-    ];
+    const builtinOfferings = [];
 
-    // 2. CHRONICLE TIMELINE ERAS (1937–2006)
-    const timelineEras = [
-      {
-        year: "1937",
-        badge: "Sacred Appearance",
-        title: "Birth on Odana-Ṣaṣṭhī in Toubul, Manipur",
-        subtitle: "Rooted in Royal Gaudiya Vaiṣṇava Saṅkīrtana & Poetry",
-        description: "Born on December 9, 1937, in the serene lakeside village of Toubul near Loktak Lake, young Thoudam Damodara Singh grew up immersed in traditional Manipuri Vaiṣṇava kīrtana, classical dance, and disciplined scholarship.",
-        highlights: [
-          "Trained from childhood in Manipuri mṛdaṅga (pung) and devotional rāgas",
-          "Graduated in Chemistry from Gauhati University before earning a Master's degree",
-          "Awarded a prestigious scholarship to pursue doctoral research in the United States"
-        ]
-      },
-      {
-        year: "1970–1974",
-        badge: "Meeting the Spiritual Master",
-        title: "Ph.D. at UC Irvine & Surrender to Śrīla Prabhupāda",
-        subtitle: "The Historic Venice Beach Morning Walks",
-        description: "While completing his Ph.D. in Physical Organic Chemistry at the University of California, Irvine, Dr. Singh met His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda in 1970—sparking transformative dialogues on life, matter, and consciousness.",
-        highlights: [
-          "Initiated by Śrīla Prabhupāda in 1971 and later awarded sannyāsa in 1979",
-          "Recorded the renowned morning-walk conversations published as 'Life Comes from Life'",
-          "Entrusted by Śrīla Prabhupāda to present Kṛṣṇa consciousness to the scientific community"
-        ]
-      },
-      {
-        year: "1974–1997",
-        badge: "Global Scientific Dialogue",
-        title: "Founding Director of the Bhaktivedanta Institute",
-        subtitle: "World Congresses for the Synthesis of Science & Religion",
-        description: "In 1974, Śrīla Prabhupāda appointed Dr. Singh as Founding Director of the Bhaktivedanta Institute. Over three decades, Sripada Maharaja convened historic international congresses uniting Nobel Laureates, physicists, biologists, and spiritual leaders.",
-        highlights: [
-          "Organized the 1986 First World Congress in Mumbai with Nobel Laureate George Wald and the Dalai Lama",
-          "Convened the 1997 Second World Congress in Kolkata attended by over 2,000 delegates",
-          "Authored and edited over a dozen landmark volumes on consciousness, bioethics, and Vedānta"
-        ]
-      },
-      {
-        year: "1988–2006",
-        badge: "Cultural Renaissance & Samādhi",
-        title: "Ranganiketan & Eternal Absorption at Rādhā-Kuṇḍa",
-        subtitle: "Sharing Manipur's Devotional Arts with the World",
-        description: "Recognizing sacred art as a direct window into transcendence, Sripada Maharaja founded the Ranganiketan Manipuri Cultural Arts Troupe, inspiring audiences across five continents before entering eternal samādhi in Kolkata on October 2, 2006.",
-        highlights: [
-          "Founded Ranganiketan, touring over 500 venues globally with sacred Rasalila & Pung Cholom",
-          "Established schools and the University of Bhagavata Culture initiative in Manipur",
-          "Composed his final ecstatic Manipuri devotional song in September 2006"
-        ]
-      }
-    ];
-
-    // 3. SEMINAL BOOKS DATA
-    const seminalBooks = [
-      {
-        tag: "Morning Walk Dialogues",
-        year: "1979",
-        title: "Life Comes from Life",
-        subtitle: "Conversations with His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda",
-        accent: "border-temple-400/35",
-        summary: "Compiled from historic 1973 morning walks along Venice Beach in Los Angeles, examining the origin of life, consciousness, and limitations of reductionist materialism.",
-        excerpt: "“Matter cannot produce life; life comes only from life, and ultimately all living entities emanate from the Supreme Living Being, Kṛṣṇa.”"
-      },
-      {
-        tag: "World Congress Volume",
-        year: "1987",
-        title: "Thoughts on Synthesis of Science and Religion",
-        subtitle: "Edited by Dr. T. D. Singh & Dr. Ravi Gomatam",
-        accent: "border-quantum-400/35",
-        summary: "Proceedings of the landmark 1986 First World Congress in Mumbai featuring Nobel Laureates, physicists, biologists, and Vedāntic scholars.",
-        excerpt: "“Science without spirituality can become blind power, while spirituality harmonized with genuine scientific inquiry illuminates the purpose of existence.”"
-      },
-      {
-        tag: "Nobel Dialogues",
-        year: "2004",
-        title: "Seven Nobel Laureates on Science and Spirituality",
-        subtitle: "Edited by Dr. T. D. Singh",
-        accent: "border-peacock-400/35",
-        summary: "Intimate, probing conversations with Charles Townes, George Wald, Roger Penrose, Werner Arber, and other laureates on mystery, ethics, and the Divine.",
-        excerpt: "“When scientists peer deeply enough into the fabric of the cosmos, they inevitably encounter questions of meaning, beauty, and transcendent intelligence.”"
-      },
-      {
-        tag: "Bhaktivedanta Institute Journal",
-        year: "2002",
-        title: "Savijñānam: Scientific Exploration for a Spiritual Paradigm",
-        subtitle: "Founding Editor: H. H. Bhaktisvarupa Damodara Swami",
-        accent: "border-lotus-400/35",
-        summary: "Peer-reviewed interdisciplinary journal exploring consciousness, bioethics, cosmology, and traditional Indian knowledge systems.",
-        excerpt: "“Jñāna and vijñāna—theoretical knowledge unified with realized spiritual wisdom—form the twin pillars of complete human understanding.”"
-      }
-    ];
-
-    // 4. APPLICATION STATE
-    let offerings = [...initialOfferings];
-    let cloudOfferings = [];
-    let selectedNodeId = 'seed-1';
+    let offerings = [];
+    let selectedNodeId = null;
     let activePillarFilter = 'ALL';
-    let currentExplorerView = 'mandala';
-    let mandalaPaused = false;
+    let currentSearchQuery = '';
+    let isOrbitPaused = false;
     let diyaCount = 1084;
     let draftMemory = {};
     let portraitMemoryUrl = '';
+    let activeGalleryCategory = 'ALL';
+    let activeLightboxIndex = 0;
 
     const pillarStyles = {
       'Bhakti & Guru-Nishtha': {
         radius: 145,
         color: '#FBBF24',
-        badge: 'bg-temple-500/20 text-temple-400 border-temple-400/40',
-        emoji: '🪷'
+        badgeClass: 'bg-temple-500/20 text-temple-400 border-temple-400/40',
+        shortLabel: '🪷 Bhakti & Guru-Nishtha'
       },
       'Manipuri Heritage & Sankirtana': {
         radius: 235,
         color: '#34D399',
-        badge: 'bg-peacock-500/20 text-peacock-400 border-peacock-400/40',
-        emoji: '🤍'
+        badgeClass: 'bg-peacock-500/20 text-peacock-400 border-peacock-400/40',
+        shortLabel: '🥁 Manipuri Heritage'
       },
       'Science & Vedanta Synthesis': {
         radius: 325,
         color: '#38BDF8',
-        badge: 'bg-quantum-500/20 text-quantum-400 border-quantum-400/40',
-        emoji: '⚛️'
+        badgeClass: 'bg-quantum-500/20 text-quantum-400 border-quantum-400/40',
+        shortLabel: '⚛️ Science & Vedānta'
       }
     };
+
+    const timelineEras = [
+      {
+        era: '1937 – 1969 • Toubul, Manipur & Early Scholarship',
+        title: 'Roots in Royal Vaishnava Devotion & Chemistry',
+        subtitle: 'Born on sacred Odana-Ṣaṣṭhī (December 9, 1937) in Toubul, Bishnupur District, Manipur',
+        color: 'text-peacock-400',
+        highlights: [
+          'Raised amidst traditional Manipuri Gaudiya Vaishnava kirtana, pung cholom, and classical rasa-lila.',
+          'Earned his Master’s degree in Chemistry from Gauhati University before receiving an overseas scholarship to the United States.',
+          'Cultivated both deep musical artistry and rigorous analytical discipline in physical organic chemistry.'
+        ],
+        quote: '“Manipur is a living garden of bhakti, where every rhythm of the pung and every step of the dance glorifies Sri Sri Radha-Govinda.”'
+      },
+      {
+        era: '1970 – 1974 • UC Irvine & Meeting Śrīla Prabhupāda',
+        title: 'The Scientist Surrenders at the Lotus Feet of the Ācārya',
+        subtitle: 'Ph.D. in Physical Organic Chemistry, University of California, Irvine (1974)',
+        color: 'text-temple-400',
+        highlights: [
+          'Met His Divine Grace A. C. Bhaktivedanta Swami Prabhupada in Los Angeles and received spiritual initiation as Svarupa Damodara Das.',
+          'Engaged in landmark morning-walk conversations with Srila Prabhupada examining Darwinian evolution, molecular biology, and the nature of consciousness.',
+          'Compiled those seminal dialogues into the celebrated volume Life Comes from Life.'
+        ],
+        quote: '“Srila Prabhupada asked me to present the science of Godhead to the scientific community using their own language and rigor.”'
+      },
+      {
+        era: '1974 – 1997 • Bhaktivedanta Institute & World Congresses',
+        title: 'Global Synthesis of Science, Ethics & Vedānta',
+        subtitle: 'Founding Director of the Bhaktivedanta Institute (1974) & Sannyāsa Initiation (1979)',
+        color: 'text-quantum-400',
+        highlights: [
+          'Accepted the renounced order of sannyasa in 1979, becoming His Holiness Bhaktisvarupa Damodara Swami.',
+          'Organized historic World Congresses for the Synthesis of Science and Religion in Mumbai (1986) and Kolkata (1997) with the Dalai Lama and numerous Nobel Laureates.',
+          'Founded Savijñānam: Scientific Exploration for a Spiritual Paradigm to foster interdisciplinary consciousness research.'
+        ],
+        quote: '“Science without spirituality is blind to ultimate meaning; spirituality without scientific clarity risks dogma. Together they illuminate truth.”'
+      },
+      {
+        era: '1988 – 2006 • Ranganiketan & Eternal Absorption at Śrī Rādhā-Kuṇḍa',
+        title: 'Cultural Ambassadors & Final Vraja-Prema Kīrtana',
+        subtitle: 'Over 600 international performances & departure on October 2, 2006',
+        color: 'text-lotus-400',
+        highlights: [
+          'Founded Ranganiketan (Manipuri Cultural Arts Troupe), presenting sacred Manipuri dance, martial arts, and sankirtana across 30+ countries.',
+          'Established educational schools and the Sri Sri Radha-Krishnachandra Temple in Imphal, Manipur.',
+          'Departed this world on October 2, 2006, at sacred Sri Radha-Kunda in Vrindavan surrounded by ecstatic kirtana.'
+        ],
+        quote: '“Let our lives be an unbroken offering of kirtana and service at the lotus feet of Sri Guru and Gauranga.”'
+      }
+    ];
+
+    const seminalBooks = [
+      {
+        tag: 'Dialogues with Śrīla Prabhupāda',
+        title: 'Life Comes from Life',
+        subtitle: 'Morning Walk Conversations • First Published 1979',
+        summary: 'A foundational critique of mechanistic reductionism, exploring consciousness as a non-material fundamental reality.',
+        excerpt: '“Matter is dead; it has no power to organize itself into conscious living beings without the presence of the spiritual spark—the ātmā. Life always comes from pre-existing life.”'
+      },
+      {
+        tag: 'World Congress Compendium',
+        title: 'Thoughts on Synthesis of Science and Religion',
+        subtitle: 'Edited by T. D. Singh & Ravi Gomatam • 1986',
+        summary: 'Proceedings from the historic 1986 Mumbai World Congress featuring Nobel Laureates, physicists, biologists, and theologians.',
+        excerpt: '“A genuine synthesis does not dilute either science or spirituality; rather, it expands our epistemology so empirical observation and inner realization complement one another.”'
+      },
+      {
+        tag: 'Nobel Dialogues',
+        title: 'Seven Nobel Laureates on Science and Spirituality',
+        subtitle: 'Conversations Conducted by Dr. T. D. Singh • 2004',
+        summary: 'Intimate one-on-one dialogues with Charles Townes, William Phillips, Ahmed Zewail, and fellow Nobel Laureates.',
+        excerpt: '“When we look deeply into the quantum fabric of the cosmos, humility and wonder naturally awaken a reverence for the Supreme Intelligence behind creation.”'
+      },
+      {
+        tag: 'Bhaktivedanta Institute Journal',
+        title: 'Savijñānam: Scientific Exploration for a Spiritual Paradigm',
+        subtitle: 'Peer-Reviewed Interdisciplinary Volumes • Kolkata',
+        summary: 'Scholarly essays uniting Vedantic ontology, bioethics, cosmology, and the philosophy of mind.',
+        excerpt: '“True knowledge—vijñāna—is realized wisdom that transforms character, awakens compassion for all living entities, and harmonizes humanity.”'
+      }
+    ];
 
     // INITIALIZATION
     document.addEventListener('DOMContentLoaded', async () => {
       initCelestialStarfield();
       renderMandalaNodes();
       renderChronicleGrid();
+      renderDarsanaGallery();
       selectTimelineEra(0);
       renderDigitalLibrary();
 
+      // Preload primary portrait onto the Sanctuary Altar if available
+      const primaryPhoto = darsanaPhotos[0];
+      if (primaryPhoto) {
+        const probe = new Image();
+        probe.onload = () => applyPortraitDataUrl(primaryPhoto.localPath);
+        probe.onerror = () => {
+          const fallbackProbe = new Image();
+          fallbackProbe.onload = () => applyPortraitDataUrl(primaryPhoto.fallbackUrl);
+          fallbackProbe.src = primaryPhoto.fallbackUrl;
+        };
+        probe.src = primaryPhoto.localPath;
+      }
+
       const mandalaSearchEl = document.getElementById('mandalaSearchInput');
-      if (mandalaSearchEl) {
-        mandalaSearchEl.addEventListener('input', (e) => syncSearchInputs(e.target.value));
-      }
+      const globalHeaderEl = document.getElementById('globalHeaderSearch');
+      const mobileHeaderEl = document.getElementById('mobileHeaderSearch');
 
-      const globalSearchEl = document.getElementById('globalHeaderSearch');
-      if (globalSearchEl) {
-        globalSearchEl.addEventListener('input', (e) => syncSearchInputs(e.target.value, true));
-      }
+      const syncSearchInputs = (val) => {
+        currentSearchQuery = val.trim();
+        if (mandalaSearchEl && mandalaSearchEl.value !== val) mandalaSearchEl.value = val;
+        if (globalHeaderEl && globalHeaderEl.value !== val) globalHeaderEl.value = val;
+        if (mobileHeaderEl && mobileHeaderEl.value !== val) mobileHeaderEl.value = val;
 
-      const mobileSearchEl = document.getElementById('mobileHeaderSearch');
-      if (mobileSearchEl) {
-        mobileSearchEl.addEventListener('input', (e) => syncSearchInputs(e.target.value, true));
-      }
+        const clearBtn = document.getElementById('clearGlobalSearchBtn');
+        if (clearBtn) clearBtn.classList.toggle('hidden', currentSearchQuery.length === 0);
 
+        renderMandalaNodes();
+        renderChronicleGrid();
+      };
+
+      if (mandalaSearchEl) mandalaSearchEl.addEventListener('input', (e) => syncSearchInputs(e.target.value));
+      if (globalHeaderEl) globalHeaderEl.addEventListener('input', (e) => syncSearchInputs(e.target.value));
+      if (mobileHeaderEl) mobileHeaderEl.addEventListener('input', (e) => syncSearchInputs(e.target.value));
+
+      // Press '/' anywhere outside inputs to focus global search
       document.addEventListener('keydown', (e) => {
-        if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+        if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
           e.preventDefault();
-          const input = document.getElementById('globalHeaderSearch');
-          if (input) {
-            input.focus();
-            input.select();
+          if (globalHeaderEl) {
+            globalHeaderEl.focus();
+            document.getElementById('living-mandala')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
         }
       });
 
-      document.querySelectorAll('.draft-field').forEach(el => {
-        el.addEventListener('input', saveDraftFields);
-      });
-
+      setupDraftAutoSave();
       await initCloudSync();
     });
 
+    // CLOUD SYNC (Firebase Firestore with seamless local fallback)
     async function initCloudSync() {
-      const statusLabel = document.getElementById('syncStatusLabel');
+      const statusEl = document.getElementById('syncStatusLabel');
+      const hasRuntimeConfig = typeof __firebase_config !== 'undefined' && __firebase_config;
+      const hasPublicConfig = PUBLIC_FIREBASE_CONFIG.apiKey && !PUBLIC_FIREBASE_CONFIG.apiKey.startsWith('PASTE_');
+
+      if (!hasRuntimeConfig && !hasPublicConfig) {
+        if (statusEl) statusEl.textContent = 'Sanctuary Ready';
+        return;
+      }
+
       try {
-        let activeConfig = null;
-        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-          activeConfig = JSON.parse(__firebase_config);
-        } else if (PUBLIC_FIREBASE_CONFIG.apiKey && !PUBLIC_FIREBASE_CONFIG.apiKey.startsWith('PASTE_')) {
-          activeConfig = PUBLIC_FIREBASE_CONFIG;
-        }
-
-        if (!activeConfig) {
-          if (statusLabel) statusLabel.textContent = 'Ready for Cloud Setup';
-          return;
-        }
-
-        const app = initializeApp(activeConfig);
+        const cfg = hasRuntimeConfig ? JSON.parse(__firebase_config) : PUBLIC_FIREBASE_CONFIG;
+        const app = initializeApp(cfg);
         auth = getAuth(app);
         db = getFirestore(app);
 
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          currentUser = cred.user;
+          await signInWithCustomToken(auth, __initial_auth_token);
         } else {
-          const cred = await signInAnonymously(auth);
-          currentUser = cred.user;
+          await signInAnonymously(auth);
         }
-
-        if (!currentUser) return;
+        currentUser = auth.currentUser;
         cloudSyncEnabled = true;
-        if (statusLabel) statusLabel.textContent = 'Global Live Sync';
+        if (statusEl) statusEl.textContent = 'Global Live Sync';
 
-        // Subscribe to public offerings collection
+        // Listen to shared offerings collection
         const offeringsCol = collection(db, 'artifacts', appId, 'public', 'data', 'offerings');
-        onSnapshot(
-          offeringsCol,
-          (snapshot) => {
-            const loaded = [];
-            snapshot.forEach((docSnap) => {
-              loaded.push({ id: docSnap.id, ...docSnap.data(), isCloud: true });
-            });
-            loaded.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            cloudOfferings = loaded;
-            offerings = [...cloudOfferings, ...initialOfferings];
-            renderMandalaNodes();
-            renderChronicleGrid();
-          },
-          (err) => {
-            console.error('Offerings sync error:', err);
-            if (statusLabel) statusLabel.textContent = 'Sanctuary Active';
+        onSnapshot(offeringsCol, (snap) => {
+          const cloudItems = [];
+          snap.forEach((docSnap) => {
+            cloudItems.push({ id: docSnap.id, isCloud: true, ...docSnap.data() });
+          });
+          cloudItems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          offerings = [...cloudItems, ...builtinOfferings];
+          if (!offerings.some(o => String(o.id) === String(selectedNodeId)) && offerings.length > 0) {
+            selectedNodeId = offerings[0].id;
           }
-        );
+          renderMandalaNodes();
+          renderChronicleGrid();
+        }, (err) => {
+          console.warn('Firestore offerings listener fallback:', err);
+        });
 
-        // Subscribe to shared Diya counter document
-        const statsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'sanctuary_stats', 'global');
-        onSnapshot(
-          statsDoc,
-          (docSnap) => {
-            if (docSnap.exists() && typeof docSnap.data().diyaCount === 'number') {
-              diyaCount = docSnap.data().diyaCount;
-              document.getElementById('diyaCounterPill').textContent = diyaCount.toLocaleString();
-            }
-          },
-          (err) => {
-            console.error('Stats sync error:', err);
+        // Listen to global Diya counter
+        const statsRef = doc(db, 'artifacts', appId, 'public', 'data', 'meta', 'counters');
+        onSnapshot(statsRef, (docSnap) => {
+          if (docSnap.exists() && typeof docSnap.data().diyaCount === 'number') {
+            diyaCount = docSnap.data().diyaCount;
+            const pill = document.getElementById('diyaCounterPill');
+            if (pill) pill.textContent = diyaCount.toLocaleString();
           }
-        );
+        }, (err) => {
+          console.warn('Firestore counter listener fallback:', err);
+        });
       } catch (err) {
-        console.error('Cloud init fallback:', err);
-        if (statusLabel) statusLabel.textContent = 'Sanctuary Active';
-      }
-    }
-
-    function syncSearchInputs(val, scrollToMandala = false) {
-      const mandalaInput = document.getElementById('mandalaSearchInput');
-      const globalInput = document.getElementById('globalHeaderSearch');
-      const mobileInput = document.getElementById('mobileHeaderSearch');
-      const clearBtn = document.getElementById('clearGlobalSearchBtn');
-
-      if (mandalaInput && mandalaInput.value !== val) mandalaInput.value = val;
-      if (globalInput && globalInput.value !== val) globalInput.value = val;
-      if (mobileInput && mobileInput.value !== val) mobileInput.value = val;
-
-      if (clearBtn) {
-        if (val.trim().length > 0) clearBtn.classList.remove('hidden');
-        else clearBtn.classList.add('hidden');
-      }
-
-      renderMandalaNodes();
-      renderChronicleGrid();
-
-      if (scrollToMandala && val.trim().length === 2) {
-        const mandalaSec = document.getElementById('living-mandala');
-        if (mandalaSec) {
-          const rect = mandalaSec.getBoundingClientRect();
-          if (rect.top > window.innerHeight * 0.7 || rect.bottom < 0) {
-            mandalaSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }
+        console.warn('Running in standalone mode:', err);
+        if (statusEl) statusEl.textContent = 'Sanctuary Ready';
       }
     }
 
     function clearAllSearchQueries() {
-      syncSearchInputs('');
-    }
-
-    function getFilteredOfferings() {
-      const q = (document.getElementById('mandalaSearchInput')?.value || '').trim().toLowerCase();
-      return offerings.filter(o => {
-        const matchesPillar = activePillarFilter === 'ALL' || o.pillar === activePillarFilter;
-        if (!matchesPillar) return false;
-        if (!q) return true;
-        return (
-          (o.name && o.name.toLowerCase().includes(q)) ||
-          (o.spiritualName && o.spiritualName.toLowerCase().includes(q)) ||
-          (o.city && o.city.toLowerCase().includes(q)) ||
-          (o.country && o.country.toLowerCase().includes(q)) ||
-          (o.language && o.language.toLowerCase().includes(q)) ||
-          (o.message && o.message.toLowerCase().includes(q))
-        );
+      currentSearchQuery = '';
+      ['mandalaSearchInput', 'globalHeaderSearch', 'mobileHeaderSearch'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
       });
-    }
-
-    function setPillarFilter(pillar) {
-      activePillarFilter = pillar;
-      document.querySelectorAll('.pillar-btn').forEach(btn => {
-        const isCurrent = btn.getAttribute('data-pillar') === pillar;
-        if (isCurrent) {
-          btn.classList.add('ring-2', 'ring-temple-400');
-        } else {
-          btn.classList.remove('ring-2', 'ring-temple-400');
-        }
-      });
+      const clearBtn = document.getElementById('clearGlobalSearchBtn');
+      if (clearBtn) clearBtn.classList.add('hidden');
       renderMandalaNodes();
       renderChronicleGrid();
     }
 
-    function setExplorerView(view) {
-      currentExplorerView = view;
-      const mandalaView = document.getElementById('mandalaOrbitView');
-      const gridView = document.getElementById('chronicleGridView');
-      const btnMandala = document.getElementById('viewMandalaBtn');
-      const btnChronicle = document.getElementById('viewChronicleBtn');
+    // AMBIENT STARFIELD CANVAS
+    function initCelestialStarfield() {
+      const canvas = document.getElementById('celestialCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let stars = [];
 
-      if (view === 'mandala') {
-        mandalaView.classList.remove('hidden');
-        gridView.classList.add('hidden');
-        gridView.classList.remove('grid');
-        btnMandala.className = 'px-4 py-2 rounded-xl bg-temple-500 text-cosmic-950 text-xs font-bold transition flex items-center gap-1.5';
-        btnChronicle.className = 'px-4 py-2 rounded-xl text-ivory-200 hover:text-white text-xs font-bold transition flex items-center gap-1.5';
-      } else {
-        mandalaView.classList.add('hidden');
-        gridView.classList.remove('hidden');
-        gridView.classList.add('grid');
-        btnChronicle.className = 'px-4 py-2 rounded-xl bg-temple-500 text-cosmic-950 text-xs font-bold transition flex items-center gap-1.5';
-        btnMandala.className = 'px-4 py-2 rounded-xl text-ivory-200 hover:text-white text-xs font-bold transition flex items-center gap-1.5';
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(110, Math.floor((canvas.width * canvas.height) / 14000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.5 + 0.4,
+          alpha: Math.random() * 0.7 + 0.2,
+          delta: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+          gold: Math.random() < 0.35
+        }));
       }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of stars) {
+          s.alpha += s.delta;
+          if (s.alpha <= 0.15 || s.alpha >= 0.9) s.delta *= -1;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.gold
+            ? `rgba(251, 191, 36, ${s.alpha})`
+            : `rgba(224, 242, 254, ${s.alpha * 0.85})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      animate();
     }
 
-    function toggleMandalaMotion() {
-      mandalaPaused = !mandalaPaused;
-      const svg = document.getElementById('sacredMandalaSvg');
-      const btn = document.getElementById('pauseOrbitBtn');
-      if (mandalaPaused) {
-        svg.classList.add('mandala-paused');
-        btn.textContent = 'Resume Orbit';
-      } else {
-        svg.classList.remove('mandala-paused');
-        btn.textContent = 'Pause Orbit';
-      }
+    // INTERACTIVE MANDALA RENDERING & SELECTION
+    function getFilteredOfferings() {
+      const q = currentSearchQuery.toLowerCase();
+      return offerings.filter(item => {
+        const matchesPillar = activePillarFilter === 'ALL' || item.pillar === activePillarFilter;
+        const matchesQuery = !q ||
+          (item.name && item.name.toLowerCase().includes(q)) ||
+          (item.spiritualName && item.spiritualName.toLowerCase().includes(q)) ||
+          (item.city && item.city.toLowerCase().includes(q)) ||
+          (item.country && item.country.toLowerCase().includes(q)) ||
+          (item.language && item.language.toLowerCase().includes(q)) ||
+          (item.message && item.message.toLowerCase().includes(q));
+        return matchesPillar && matchesQuery;
+      });
     }
 
-    // RENDER INTERACTIVE MANDALA SVG NODES
     function renderMandalaNodes() {
       const layer = document.getElementById('mandalaNodesLayer');
-      const countAllEl = document.getElementById('countAll');
-      const statusEl = document.getElementById('mandalaMatchStatus');
       if (!layer) return;
 
+      const countAllEl = document.getElementById('countAll');
       if (countAllEl) countAllEl.textContent = offerings.length;
 
       const filtered = getFilteredOfferings();
-      const filteredIds = new Set(filtered.map(o => o.id));
-      const queryActive = (document.getElementById('mandalaSearchInput')?.value || '').trim().length > 0 || activePillarFilter !== 'ALL';
+      const filteredIds = new Set(filtered.map(o => String(o.id)));
 
+      const statusEl = document.getElementById('mandalaMatchStatus');
       if (statusEl) {
-        statusEl.textContent = queryActive
-          ? `Showing ${filtered.length} matching offering${filtered.length === 1 ? '' : 's'} on the Mandala`
-          : 'Hover or tap any glowing star/lotus to read';
+        if (offerings.length === 0) {
+          statusEl.textContent = 'No offerings yet — be the first to inscribe a lotus';
+        } else if (currentSearchQuery || activePillarFilter !== 'ALL') {
+          statusEl.textContent = `Highlighting ${filtered.length} of ${offerings.length} offerings`;
+        } else {
+          statusEl.textContent = 'Hover or tap any glowing star/lotus to read';
+        }
       }
 
-      if (filtered.length > 0 && !filteredIds.has(selectedNodeId)) {
-        selectedNodeId = filtered[0].id;
-      }
-
-      const groupsByPillar = {
+      // Group offerings by orbit pillar so nodes distribute cleanly along each ring
+      const grouped = {
         'Bhakti & Guru-Nishtha': [],
         'Manipuri Heritage & Sankirtana': [],
         'Science & Vedanta Synthesis': []
       };
 
-      offerings.forEach(o => {
-        const key = groupsByPillar[o.pillar] ? o.pillar : 'Bhakti & Guru-Nishtha';
-        groupsByPillar[key].push(o);
+      offerings.forEach(item => {
+        const key = grouped[item.pillar] ? item.pillar : 'Bhakti & Guru-Nishtha';
+        grouped[key].push(item);
       });
 
       let svgMarkup = '';
-      let activeCoords = { x: 400, y: 255 };
+      let selectedCoords = { x: 400, y: 255 };
 
-      Object.entries(groupsByPillar).forEach(([pillarName, list]) => {
+      Object.entries(grouped).forEach(([pillarName, items], orbitIdx) => {
         const style = pillarStyles[pillarName];
-        const total = Math.max(list.length, 1);
+        const total = Math.max(items.length, 1);
 
-        list.forEach((item, idx) => {
-          const angle = (idx / total) * Math.PI * 2 - Math.PI / 2;
-          const cx = 400 + style.radius * Math.cos(angle);
-          const cy = 400 + style.radius * Math.sin(angle);
-          const isMatched = filteredIds.has(item.id);
+        items.forEach((item, idx) => {
+          const angle = ((idx / total) * Math.PI * 2) - (Math.PI / 2) + (orbitIdx * 0.42);
+          const cx = 400 + Math.cos(angle) * style.radius;
+          const cy = 400 + Math.sin(angle) * style.radius;
           const isSelected = String(item.id) === String(selectedNodeId);
+          const isMatched = filteredIds.has(String(item.id));
 
           if (isSelected) {
-            activeCoords = { x: cx, y: cy };
+            selectedCoords = { x: cx, y: cy };
           }
 
-          const opacity = isMatched ? '1' : '0.2';
-          const nodeRadius = isSelected ? 15 : 11;
-          const safeIdAttr = escapeHtml(String(item.id));
+          const nodeOpacity = isMatched ? '1' : '0.22';
+          const r = isSelected ? 13 : 9.5;
 
           svgMarkup += `
-            <g class="mandala-node" opacity="${opacity}"
-               onclick="selectMandalaNode('${safeIdAttr}')"
-               onmouseenter="showNodeTooltip('${safeIdAttr}')"
+            <g class="mandala-node" opacity="${nodeOpacity}"
+               onclick="selectMandalaNode('${escapeHtml(String(item.id))}')"
+               onmouseenter="showNodeTooltip(event, '${escapeHtml(String(item.id))}')"
                onmouseleave="hideNodeTooltip()">
-              ${isSelected ? `<circle cx="${cx}" cy="${cy}" r="22" fill="none" stroke="${style.color}" stroke-width="1.8" class="node-pulse" />` : ''}
-              <circle cx="${cx}" cy="${cy}" r="${nodeRadius}" fill="#0A0E1A" stroke="${style.color}" stroke-width="${isSelected ? '2.6' : '1.8'}" filter="url(#nodeGlow)" />
-              <circle cx="${cx}" cy="${cy}" r="${isSelected ? '5.5' : '4'}" fill="${style.color}" />
+              ${isSelected ? `<circle cx="${cx}" cy="${cy}" r="22" fill="none" stroke="${style.color}" stroke-width="2" class="node-pulse" />` : ''}
+              <circle cx="${cx}" cy="${cy}" r="${r + 5}" fill="${style.color}" opacity="${isSelected ? '0.28' : '0.12'}" />
+              <circle cx="${cx}" cy="${cy}" r="${r}" fill="#0A0E1A" stroke="${style.color}" stroke-width="${isSelected ? '3' : '2'}" filter="url(#nodeGlow)" />
+              <circle cx="${cx}" cy="${cy}" r="${isSelected ? '5' : '3.2'}" fill="${isSelected ? '#FFFFFF' : style.color}" />
             </g>
           `;
         });
@@ -1390,10 +1446,12 @@
 
       layer.innerHTML = svgMarkup;
 
+      // Update resonance ray from center bindu to active node (hide if no offerings)
       const ray = document.getElementById('activeResonanceLine');
       if (ray) {
-        ray.setAttribute('x2', activeCoords.x);
-        ray.setAttribute('y2', activeCoords.y);
+        ray.style.display = offerings.length > 0 ? '' : 'none';
+        ray.setAttribute('x2', selectedCoords.x);
+        ray.setAttribute('y2', selectedCoords.y);
       }
 
       updateManuscriptReader();
@@ -1402,18 +1460,68 @@
     function selectMandalaNode(id) {
       selectedNodeId = id;
       renderMandalaNodes();
+      playTempleChime(660, 0.08);
     }
 
     function stepSelectedNode(delta) {
       const list = getFilteredOfferings();
-      if (list.length === 0) return;
-      const idx = list.findIndex(o => String(o.id) === String(selectedNodeId));
-      const nextIdx = idx === -1 ? 0 : (idx + delta + list.length) % list.length;
-      selectedNodeId = list[nextIdx].id;
+      const pool = list.length > 0 ? list : offerings;
+      if (pool.length === 0) return;
+      const curIdx = pool.findIndex(o => String(o.id) === String(selectedNodeId));
+      const nextIdx = (curIdx + delta + pool.length) % pool.length;
+      selectedNodeId = pool[nextIdx].id;
       renderMandalaNodes();
     }
 
-    function showNodeTooltip(id) {
+    function updateManuscriptReader() {
+      const actionsBar = document.getElementById('readerActionsBar');
+      const emptyCta = document.getElementById('readerEmptyCta');
+      const badgeEl = document.getElementById('readerPillarBadge');
+
+      if (offerings.length === 0) {
+        if (badgeEl) {
+          badgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold border bg-temple-500/20 text-temple-400 border-temple-400/40';
+          badgeEl.textContent = '🪷 Sacred Sanctuary';
+        }
+        document.getElementById('readerLanguageBadge').textContent = 'Awaiting First Offering';
+        document.getElementById('readerAuthorName').textContent = 'The Mandala Awaits Your Homage';
+        const spEl = document.getElementById('readerSpiritualName');
+        if (spEl) {
+          spEl.textContent = '';
+          spEl.classList.add('hidden');
+        }
+        document.getElementById('readerLocation').textContent = 'Inscribe the first offering below to ignite the first star-lotus on the Mandala';
+        document.getElementById('readerMessageBody').textContent = '“Offer your heartfelt prayer, remembrance, or Vyāsa-Pūjā homage to His Holiness Bhaktisvarupa Damodara Swami below. Each submission illuminates a new lotus upon this sacred yantra.”';
+        if (actionsBar) actionsBar.classList.add('hidden');
+        if (emptyCta) emptyCta.classList.remove('hidden');
+        return;
+      }
+
+      const item = offerings.find(o => String(o.id) === String(selectedNodeId)) || offerings[0];
+      if (!item) return;
+
+      if (actionsBar) actionsBar.classList.remove('hidden');
+      if (emptyCta) emptyCta.classList.add('hidden');
+
+      const style = pillarStyles[item.pillar] || pillarStyles['Bhakti & Guru-Nishtha'];
+      if (badgeEl) {
+        badgeEl.className = `px-3 py-1 rounded-full text-xs font-bold border ${style.badgeClass}`;
+        badgeEl.textContent = style.shortLabel;
+      }
+
+      document.getElementById('readerLanguageBadge').textContent = item.language || 'English';
+      document.getElementById('readerAuthorName').textContent = item.name;
+      const spEl = document.getElementById('readerSpiritualName');
+      if (spEl) {
+        spEl.textContent = item.spiritualName || '';
+        spEl.classList.toggle('hidden', !item.spiritualName);
+      }
+      document.getElementById('readerLocation').textContent = `${item.city}, ${item.country} • ${item.symbol || 'Golden Lotus'}`;
+      document.getElementById('readerMessageBody').textContent = `“${item.message}”`;
+      document.getElementById('readerPushpanjaliCount').textContent = item.pushpanjali || 1;
+    }
+
+    function showNodeTooltip(event, id) {
       const item = offerings.find(o => String(o.id) === String(id));
       const tip = document.getElementById('mandalaTooltip');
       if (!item || !tip) return;
@@ -1427,83 +1535,98 @@
       if (tip) tip.classList.add('hidden');
     }
 
-    function updateManuscriptReader() {
-      const item = offerings.find(o => String(o.id) === String(selectedNodeId)) || offerings[0];
-      if (!item) return;
-
-      const style = pillarStyles[item.pillar] || pillarStyles['Bhakti & Guru-Nishtha'];
-      const pillarBadge = document.getElementById('readerPillarBadge');
-      pillarBadge.className = `px-3 py-1 rounded-full text-xs font-bold border ${style.badge}`;
-      pillarBadge.textContent = `${style.emoji} ${item.pillar}`;
-
-      document.getElementById('readerLanguageBadge').textContent = item.language || 'English';
-      document.getElementById('readerAuthorName').textContent = item.name;
-      document.getElementById('readerSpiritualName').textContent = item.spiritualName || 'Devotee & Well-Wisher';
-      document.getElementById('readerLocation').textContent = `${item.city}, ${item.country} • ${item.symbol || 'Golden Lotus'}`;
-      document.getElementById('readerMessageBody').textContent = `“${item.message}”`;
-      document.getElementById('readerPushpanjaliCount').textContent = item.pushpanjali || 1;
+    function toggleMandalaMotion() {
+      isOrbitPaused = !isOrbitPaused;
+      const svg = document.getElementById('sacredMandalaSvg');
+      const btn = document.getElementById('pauseOrbitBtn');
+      if (svg) svg.classList.toggle('mandala-paused', isOrbitPaused);
+      if (btn) btn.textContent = isOrbitPaused ? 'Resume Orbit' : 'Pause Orbit';
     }
 
-    async function offerPushpanjaliToCurrent() {
-      const item = offerings.find(o => String(o.id) === String(selectedNodeId));
-      if (!item) return;
-      item.pushpanjali = (item.pushpanjali || 0) + 1;
-      document.getElementById('readerPushpanjaliCount').textContent = item.pushpanjali;
-      renderChronicleGrid();
-      showToast(`Offered fragrant Puṣpāñjali to ${item.name}’s homage.`);
-
-      if (cloudSyncEnabled && db && currentUser && item.isCloud) {
-        try {
-          const itemRef = doc(db, 'artifacts', appId, 'public', 'data', 'offerings', String(item.id));
-          await updateDoc(itemRef, { pushpanjali: increment(1) });
-        } catch (err) {
-          console.error('Pushpanjali sync error:', err);
+    function setPillarFilter(pillar) {
+      activePillarFilter = pillar;
+      document.querySelectorAll('.pillar-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-pillar') === pillar;
+        if (pillar === 'ALL' && isCurrent) {
+          btn.className = 'pillar-btn px-3.5 py-2 rounded-xl bg-ivory-50 text-cosmic-950 text-xs font-bold transition';
+        } else if (isCurrent) {
+          btn.classList.add('ring-2', 'ring-ivory-50');
+        } else {
+          btn.classList.remove('ring-2', 'ring-ivory-50');
+          if (btn.getAttribute('data-pillar') === 'ALL') {
+            btn.className = 'pillar-btn px-3.5 py-2 rounded-xl bg-cosmic-800 text-ivory-200 hover:text-white border border-ivory-100/15 text-xs font-bold transition';
+          }
         }
+      });
+
+      const filtered = getFilteredOfferings();
+      if (filtered.length > 0 && !filtered.some(o => String(o.id) === String(selectedNodeId))) {
+        selectedNodeId = filtered[0].id;
+      }
+      renderMandalaNodes();
+      renderChronicleGrid();
+    }
+
+    function setExplorerView(mode) {
+      const mandalaView = document.getElementById('mandalaOrbitView');
+      const gridView = document.getElementById('chronicleGridView');
+      const btnMandala = document.getElementById('viewMandalaBtn');
+      const btnChronicle = document.getElementById('viewChronicleBtn');
+
+      if (mode === 'chronicle') {
+        mandalaView.classList.add('hidden');
+        gridView.classList.remove('hidden');
+        gridView.classList.add('grid');
+        btnChronicle.className = 'px-4 py-2 rounded-xl bg-temple-500 text-cosmic-950 text-xs font-bold transition flex items-center gap-1.5';
+        btnMandala.className = 'px-4 py-2 rounded-xl text-ivory-200 hover:text-white text-xs font-bold transition flex items-center gap-1.5';
+      } else {
+        gridView.classList.add('hidden');
+        gridView.classList.remove('grid');
+        mandalaView.classList.remove('hidden');
+        btnMandala.className = 'px-4 py-2 rounded-xl bg-temple-500 text-cosmic-950 text-xs font-bold transition flex items-center gap-1.5';
+        btnChronicle.className = 'px-4 py-2 rounded-xl text-ivory-200 hover:text-white text-xs font-bold transition flex items-center gap-1.5';
       }
     }
 
-    // RENDER CHRONICLE GRID VIEW
     function renderChronicleGrid() {
       const grid = document.getElementById('chronicleGridView');
       if (!grid) return;
+      const list = getFilteredOfferings();
 
-      const filtered = getFilteredOfferings();
-      if (filtered.length === 0) {
+      if (list.length === 0) {
+        const isEmptyRepo = offerings.length === 0;
         grid.innerHTML = `
           <div class="col-span-full glass-panel rounded-3xl p-10 text-center space-y-3">
-            <p class="font-display text-xl text-ivory-50">No matching offerings found</p>
-            <p class="text-sm text-ivory-200/70">Try clearing the search query or switching to All Orbits.</p>
-            <button onclick="clearAllSearchQueries(); setPillarFilter('ALL');" class="px-5 py-2 rounded-full bg-temple-500 text-cosmic-950 text-xs font-bold">
-              Reset Filters
+            <p class="font-display text-xl text-ivory-50">${isEmptyRepo ? 'No offerings inscribed yet' : 'No matching offerings found'}</p>
+            <p class="text-xs text-ivory-200/70">${isEmptyRepo ? 'Be the first to inscribe a prayer or homage at the lotus feet of Sripada Maharaja.' : 'Try clearing your search filter or exploring all three orbits of the Mandala.'}</p>
+            <button onclick="${isEmptyRepo ? 'scrollToInscribe()' : "clearAllSearchQueries(); setPillarFilter('ALL');"}" class="px-5 py-2.5 rounded-full bg-temple-500 text-cosmic-950 text-xs font-bold">
+              ${isEmptyRepo ? 'Inscribe First Offering' : 'Reset Filters'}
             </button>
           </div>
         `;
         return;
       }
 
-      grid.innerHTML = filtered.map(item => {
+      grid.innerHTML = list.map(item => {
         const style = pillarStyles[item.pillar] || pillarStyles['Bhakti & Guru-Nishtha'];
-        const safeIdAttr = escapeHtml(String(item.id));
         return `
-          <article class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+          <article class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${style.badge}">
-                  ${style.emoji} ${escapeHtml(item.pillar)}
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${style.badgeClass}">
+                  ${style.shortLabel}
                 </span>
-                <span class="text-[11px] text-ivory-200/60 bg-cosmic-900 px-2.5 py-0.5 rounded-full">
-                  ${escapeHtml(item.language)}
-                </span>
+                <span class="text-[11px] text-ivory-200/60">${escapeHtml(item.language || 'English')}</span>
               </div>
               <h3 class="font-display text-lg font-bold text-ivory-50">${escapeHtml(item.name)}</h3>
-              ${item.spiritualName ? `<p class="text-xs font-semibold text-temple-400">${escapeHtml(item.spiritualName)}</p>` : ''}
-              <p class="text-xs text-ivory-200/65 mt-0.5 mb-4">${escapeHtml(item.city)}, ${escapeHtml(item.country)}</p>
-              <p class="font-serif text-base text-ivory-100/90 leading-relaxed line-clamp-5">
+              ${item.spiritualName ? `<p class="text-[11px] font-bold uppercase tracking-wider text-temple-400">${escapeHtml(item.spiritualName)}</p>` : ''}
+              <p class="text-xs text-ivory-200/65 mt-0.5 mb-3">${escapeHtml(item.city)}, ${escapeHtml(item.country)}</p>
+              <p class="font-serif text-base text-ivory-100/95 leading-relaxed line-clamp-5">
                 “${escapeHtml(item.message)}”
               </p>
             </div>
-            <div class="mt-5 pt-3 border-t border-ivory-100/10 flex items-center justify-between">
-              <button onclick="selectMandalaNode('${safeIdAttr}'); setExplorerView('mandala');" class="text-xs font-bold text-temple-400 hover:underline">
+            <div class="pt-3 border-t border-ivory-100/10 flex items-center justify-between">
+              <button onclick="selectMandalaNode('${escapeHtml(String(item.id))}'); setExplorerView('mandala');" class="text-xs font-bold text-temple-400 hover:underline">
                 View on Mandala &rarr;
               </button>
               <span class="text-xs text-lotus-400 font-semibold">🌺 ${item.pushpanjali || 1}</span>
@@ -1513,109 +1636,147 @@
       }).join('');
     }
 
-    // FORM SUBMISSION HANDLER
+    // OFFERING SUBMISSION & PUSHPANJALI
     async function handleMandalaSubmission(event) {
       event.preventDefault();
-      const fd = new FormData(event.target);
+      const form = event.target;
+      const formData = new FormData(form);
 
-      const newOfferingData = {
-        name: (fd.get('name') || '').trim(),
-        spiritualName: (fd.get('spiritualName') || '').trim(),
-        city: (fd.get('city') || '').trim(),
-        country: (fd.get('country') || '').trim(),
-        pillar: fd.get('pillar') || 'Bhakti & Guru-Nishtha',
-        symbol: fd.get('symbol') || 'Golden Lotus',
-        language: fd.get('language') || 'English',
+      const newEntry = {
+        name: String(formData.get('name') || '').trim(),
+        spiritualName: String(formData.get('spiritualName') || '').trim(),
+        city: String(formData.get('city') || '').trim(),
+        country: String(formData.get('country') || '').trim(),
+        pillar: String(formData.get('pillar') || 'Bhakti & Guru-Nishtha'),
+        symbol: String(formData.get('symbol') || 'Golden Lotus'),
+        language: String(formData.get('language') || 'English'),
+        message: String(formData.get('message') || '').trim(),
         pushpanjali: 1,
-        createdAt: Date.now(),
-        message: (fd.get('message') || '').trim()
+        createdAt: Date.now()
       };
 
-      if (!newOfferingData.name || !newOfferingData.message) return;
-
-      clearDraftFields(false);
-      event.target.reset();
-      activePillarFilter = 'ALL';
-      setExplorerView('mandala');
+      if (!newEntry.name || !newEntry.city || !newEntry.country || !newEntry.message) {
+        showToast('Please fill in all required fields.');
+        return;
+      }
 
       if (cloudSyncEnabled && db && currentUser) {
         try {
           const offeringsCol = collection(db, 'artifacts', appId, 'public', 'data', 'offerings');
-          const docRef = await addDoc(offeringsCol, {
-            ...newOfferingData,
-            authorUid: currentUser.uid
-          });
+          const docRef = await addDoc(offeringsCol, newEntry);
           selectedNodeId = docRef.id;
-          playTempleBellChime();
-          showToast('Your offering is now live worldwide on Sripada Maharaja’s Mandala!');
-          document.getElementById('living-mandala').scrollIntoView({ behavior: 'smooth', block: 'center' });
-          return;
         } catch (err) {
-          console.error('Cloud publish error:', err);
+          console.error('Firestore write error:', err);
+          const localId = 'local-' + Date.now();
+          offerings.unshift({ id: localId, ...newEntry });
+          selectedNodeId = localId;
         }
+      } else {
+        const localId = 'local-' + Date.now();
+        offerings.unshift({ id: localId, ...newEntry });
+        selectedNodeId = localId;
       }
 
-      const localEntry = { id: 'local-' + Date.now(), ...newOfferingData };
-      offerings.unshift(localEntry);
-      selectedNodeId = localEntry.id;
-      renderMandalaNodes();
-      renderChronicleGrid();
-      playTempleBellChime();
-      showToast('Your offering has ignited as a luminous star on the Mandala!');
-      document.getElementById('living-mandala').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      form.reset();
+      clearDraftFields(true);
+      setPillarFilter('ALL');
+      setExplorerView('mandala');
+      playTempleChime(528, 0.16);
+      showToast(`Thank you, ${newEntry.name}! Your offering now shines on the Sacred Mandala.`);
+      document.getElementById('living-mandala').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // INTERACTIVE SACRED DIYA & WEB AUDIO TEMPLE CHIME
+    async function offerPushpanjaliToCurrent() {
+      const item = offerings.find(o => String(o.id) === String(selectedNodeId));
+      if (!item) return;
+
+      item.pushpanjali = (item.pushpanjali || 1) + 1;
+      document.getElementById('readerPushpanjaliCount').textContent = item.pushpanjali;
+      renderChronicleGrid();
+      playTempleChime(784, 0.1);
+      showToast(`Offered fragrant Puṣpāñjali to ${item.name}’s homage.`);
+
+      if (cloudSyncEnabled && db && currentUser && item.isCloud) {
+        try {
+          const itemRef = doc(db, 'artifacts', appId, 'public', 'data', 'offerings', String(item.id));
+          await updateDoc(itemRef, { pushpanjali: increment(1) });
+        } catch (e) {
+          console.warn('Could not sync pushpanjali increment:', e);
+        }
+      }
+    }
+
+    // DRAFT AUTO-SAVE IN MEMORY
+    function setupDraftAutoSave() {
+      document.querySelectorAll('#mandalaInscribeForm .draft-field').forEach(field => {
+        field.addEventListener('input', () => {
+          draftMemory[field.name] = field.value;
+        });
+      });
+    }
+
+    function clearDraftFields(silent = false) {
+      draftMemory = {};
+      const form = document.getElementById('mandalaInscribeForm');
+      if (form) form.reset();
+      if (!silent) showToast('Saved draft cleared.');
+    }
+
+    // INTERACTIVE DIYA ALTAR & WEB AUDIO TEMPLE BELL
     async function lightSacredDiya() {
       diyaCount += 1;
-      document.getElementById('diyaCounterPill').textContent = diyaCount.toLocaleString();
+      const pill = document.getElementById('diyaCounterPill');
+      if (pill) pill.textContent = diyaCount.toLocaleString();
 
       const aura = document.getElementById('diyaAura');
       if (aura) {
-        aura.setAttribute('r', '30');
-        aura.setAttribute('opacity', '0.55');
+        aura.setAttribute('r', '28');
+        aura.setAttribute('opacity', '0.45');
         setTimeout(() => {
           aura.setAttribute('r', '20');
           aura.setAttribute('opacity', '0.24');
-        }, 900);
+        }, 700);
       }
 
-      playTempleBellChime();
-      showToast('A sacred ghee lamp has been lit at the lotus feet of Sripada Maharaja.');
+      playTempleChime(528, 0.22);
+      showToast('A ghee lamp has been offered at the lotus feet of Sripada Maharaja.');
 
       if (cloudSyncEnabled && db && currentUser) {
         try {
-          const statsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'sanctuary_stats', 'global');
-          await setDoc(statsDoc, { diyaCount: diyaCount }, { merge: true });
-        } catch (err) {
-          console.error('Diya sync error:', err);
+          const statsRef = doc(db, 'artifacts', appId, 'public', 'data', 'meta', 'counters');
+          await setDoc(statsRef, { diyaCount: increment(1) }, { merge: true });
+        } catch (e) {
+          console.warn('Diya counter sync skipped:', e);
         }
       }
     }
 
-    function playTempleBellChime() {
+    function playTempleChime(baseFreq = 528, gainLevel = 0.16) {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
         const now = ctx.currentTime;
 
-        [528, 1056, 1584].forEach((freq, i) => {
+        [1, 2.0, 2.98].forEach((harmonic, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now);
+          osc.type = idx === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(baseFreq * harmonic, now);
 
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.exponentialRampToValueAtTime(0.14 / (i + 1), now + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4 - i * 0.4);
+          const peak = gainLevel / (idx + 1);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(peak, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4 - idx * 0.4);
 
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(now);
           osc.stop(now + 2.5);
         });
-      } catch (e) {}
+      } catch (e) {
+        // Ignore if browser blocks audio before user gesture
+      }
     }
 
     function toggleWordByWord() {
@@ -1626,137 +1787,173 @@
       btn.textContent = isHidden ? 'Show Word-by-Word Meaning' : 'Hide Word-by-Word Meaning';
     }
 
-    // AMBIENT CELESTIAL STARFIELD CANVAS
-    function initCelestialStarfield() {
-      const canvas = document.getElementById('celestialCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let stars = [];
-
-      function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        stars = Array.from({ length: 85 }, () => ({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: Math.random() * 1.4 + 0.3,
-          a: Math.random() * 0.6 + 0.15,
-          da: (Math.random() - 0.5) * 0.012
-        }));
-      }
-
-      function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        stars.forEach(s => {
-          s.a += s.da;
-          if (s.a <= 0.1 || s.a >= 0.8) s.da *= -1;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(251, 191, 36, ${s.a.toFixed(2)})`;
-          ctx.fill();
-        });
-        requestAnimationFrame(animate);
-      }
-
-      window.addEventListener('resize', resize);
-      resize();
-      animate();
-    }
-
-    // IN-MEMORY DRAFT SAVE
-    function saveDraftFields() {
-      const draft = {};
-      document.querySelectorAll('#mandalaInscribeForm .draft-field').forEach(el => {
-        draft[el.name] = el.value;
-      });
-      draftMemory = draft;
-    }
-
-    function clearDraftFields(notify = true) {
-      draftMemory = {};
-      document.getElementById('mandalaInscribeForm').reset();
-      if (notify) showToast('Draft cleared.');
-    }
-
-    // TIMELINE ERA RENDERER
+    // CHRONICLE TIMELINE & DIGITAL LIBRARY RENDERERS
     function selectTimelineEra(index) {
-      const era = timelineEras[index];
-      if (!era) return;
-
+      const era = timelineEras[index] || timelineEras[0];
       document.querySelectorAll('.era-tab').forEach((btn, idx) => {
-        if (idx === index) {
-          btn.className = 'era-tab px-4 py-2.5 rounded-full bg-temple-500 text-cosmic-950 text-xs font-bold transition shadow-gold-halo';
-        } else {
-          btn.className = 'era-tab px-4 py-2.5 rounded-full bg-cosmic-800 text-ivory-200 hover:text-white border border-ivory-100/15 text-xs font-bold transition';
-        }
+        btn.className = idx === index
+          ? 'era-tab px-4 py-2.5 rounded-full bg-temple-500 text-cosmic-950 text-xs font-bold transition'
+          : 'era-tab px-4 py-2.5 rounded-full bg-cosmic-800 text-ivory-200 hover:text-white border border-ivory-100/15 text-xs font-bold transition';
       });
 
       const container = document.getElementById('timelineEraDisplay');
+      if (!container) return;
       container.innerHTML = `
         <div class="lg:col-span-7 space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-temple-500/15 border border-temple-400/40 text-temple-400 text-xs font-bold">
-            <span>${escapeHtml(era.year)}</span>
-            <span>&bull;</span>
-            <span>${escapeHtml(era.badge)}</span>
-          </div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] ${era.color}">${escapeHtml(era.era)}</span>
           <h3 class="font-display text-2xl sm:text-3xl font-bold text-ivory-50">${escapeHtml(era.title)}</h3>
-          <p class="font-serif italic text-lg text-temple-400">${escapeHtml(era.subtitle)}</p>
-          <p class="text-sm sm:text-base text-ivory-200/85 leading-relaxed">${escapeHtml(era.description)}</p>
-        </div>
-        <div class="lg:col-span-5 bg-cosmic-900/90 border border-ivory-100/10 rounded-2xl p-6 space-y-3">
-          <span class="text-xs font-bold uppercase tracking-widest text-temple-400 block">Key Sacred Milestones</span>
-          <ul class="space-y-3 text-xs sm:text-sm text-ivory-100/90">
+          <p class="text-xs sm:text-sm font-semibold text-ivory-200/75">${escapeHtml(era.subtitle)}</p>
+          <ul class="space-y-2.5 pt-2">
             ${era.highlights.map(h => `
-              <li class="flex items-start gap-2.5">
-                <span class="text-temple-400 mt-0.5">✦</span>
+              <li class="flex items-start gap-2.5 text-sm text-ivory-100/90 leading-relaxed">
+                <span class="text-temple-400 mt-1">✦</span>
                 <span>${escapeHtml(h)}</span>
               </li>
             `).join('')}
           </ul>
         </div>
+        <div class="lg:col-span-5 bg-cosmic-900/90 border border-temple-400/25 rounded-2xl p-6 space-y-3">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-temple-400">Reflection &amp; Legacy</span>
+          <p class="font-serif italic text-xl text-ivory-50 leading-relaxed">${escapeHtml(era.quote)}</p>
+          <p class="text-xs text-ivory-200/60 pt-2 border-t border-ivory-100/10">
+            — His Holiness Bhaktisvarupa Damodara Swami
+          </p>
+        </div>
       `;
     }
 
-    // DIGITAL LIBRARY RENDERER & MODAL
     function renderDigitalLibrary() {
       const grid = document.getElementById('libraryGrid');
       if (!grid) return;
-
-      grid.innerHTML = seminalBooks.map((b, idx) => `
-        <div class="glass-card rounded-3xl p-6 border ${b.accent} flex flex-col justify-between">
+      grid.innerHTML = seminalBooks.map((book, idx) => `
+        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-temple-400">${escapeHtml(b.tag)}</span>
-              <span class="text-xs font-semibold text-ivory-200/60 bg-cosmic-900 px-2.5 py-0.5 rounded-full">${escapeHtml(b.year)}</span>
-            </div>
-            <h3 class="font-display text-xl font-bold text-ivory-50 leading-snug">${escapeHtml(b.title)}</h3>
-            <p class="text-xs text-ivory-200/75 mt-1 mb-4">${escapeHtml(b.subtitle)}</p>
-            <p class="text-xs sm:text-sm text-ivory-200/85 leading-relaxed">${escapeHtml(b.summary)}</p>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-temple-400">${escapeHtml(book.tag)}</span>
+            <h3 class="font-display text-xl font-bold text-ivory-50 mt-1.5 leading-snug">${escapeHtml(book.title)}</h3>
+            <p class="text-xs text-ivory-200/65 mt-1 mb-3">${escapeHtml(book.subtitle)}</p>
+            <p class="text-xs sm:text-sm text-ivory-200/85 leading-relaxed">${escapeHtml(book.summary)}</p>
           </div>
-          <button onclick="openBookExcerpt(${idx})" class="mt-6 w-full py-2.5 rounded-xl bg-cosmic-800 hover:bg-temple-500 hover:text-cosmic-950 text-temple-400 font-bold text-xs border border-temple-400/30 transition">
-            Read Excerpt &amp; Reflection &rarr;
+          <button onclick="openBookExcerpt(${idx})" class="w-full py-2.5 rounded-xl bg-cosmic-800 hover:bg-temple-500 hover:text-cosmic-950 border border-temple-400/35 text-temple-400 text-xs font-bold transition">
+            Read Sacred Excerpt
           </button>
         </div>
       `).join('');
     }
 
     function openBookExcerpt(idx) {
-      const b = seminalBooks[idx];
-      if (!b) return;
-      document.getElementById('modalBookTag').textContent = `${b.tag} • ${b.year}`;
-      document.getElementById('modalBookTitle').textContent = b.title;
-      document.getElementById('modalBookSubtitle').textContent = b.subtitle;
+      const book = seminalBooks[idx];
+      if (!book) return;
+      document.getElementById('modalBookTag').textContent = book.tag;
+      document.getElementById('modalBookTitle').textContent = book.title;
+      document.getElementById('modalBookSubtitle').textContent = book.subtitle;
       document.getElementById('modalBookBody').innerHTML = `
-        <blockquote class="font-serif italic text-xl text-temple-400 bg-cosmic-900/90 border-l-4 border-temple-400 p-4 rounded-r-2xl">
-          ${escapeHtml(b.excerpt)}
-        </blockquote>
-        <p class="text-sm text-ivory-200/90 leading-relaxed">${escapeHtml(b.summary)}</p>
+        <div class="bg-cosmic-900/90 border border-temple-400/25 rounded-2xl p-5">
+          <p class="font-serif italic text-xl text-ivory-50 leading-relaxed">${escapeHtml(book.excerpt)}</p>
+        </div>
+        <p class="text-xs sm:text-sm text-ivory-200/80 leading-relaxed">${escapeHtml(book.summary)}</p>
       `;
       document.getElementById('bookExcerptModal').classList.remove('hidden');
     }
 
     function closeBookExcerptModal() {
       document.getElementById('bookExcerptModal').classList.add('hidden');
+    }
+
+    // SACRED DARŚANA PHOTO GALLERY & LIGHTBOX
+    function filterGalleryCategory(category) {
+      activeGalleryCategory = category;
+      document.querySelectorAll('.gallery-cat-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-gcat') === category;
+        btn.className = isCurrent
+          ? 'gallery-cat-btn px-3.5 py-2 rounded-full bg-temple-500 text-cosmic-950 text-xs font-bold transition'
+          : 'gallery-cat-btn px-3.5 py-2 rounded-full bg-cosmic-800 text-ivory-200 border border-ivory-100/15 hover:border-temple-400/40 text-xs font-bold transition';
+      });
+      renderDarsanaGallery();
+    }
+
+    function renderDarsanaGallery() {
+      const grid = document.getElementById('darsanaGalleryGrid');
+      if (!grid) return;
+
+      const list = activeGalleryCategory === 'ALL'
+        ? darsanaPhotos
+        : darsanaPhotos.filter(p => p.category === activeGalleryCategory);
+
+      grid.innerHTML = list.map(photo => {
+        const fullIdx = darsanaPhotos.findIndex(p => p.id === photo.id);
+        return `
+          <figure class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+            <div onclick="openDarsanaLightbox(${fullIdx})" class="cursor-pointer relative aspect-[16/10] bg-cosmic-950 overflow-hidden border-b border-ivory-100/10">
+              <img
+                src="${escapeHtml(photo.localPath)}"
+                onerror="this.onerror=null; this.src='${escapeHtml(photo.fallbackUrl)}';"
+                alt="${escapeHtml(photo.title)}"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-cosmic-950/85 backdrop-blur-md border border-temple-400/40 text-[10px] font-bold uppercase tracking-wider text-temple-400">
+                ${escapeHtml(photo.year)}
+              </span>
+            </div>
+            <figcaption class="p-5 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <span class="text-[11px] font-semibold text-ivory-200/60">${escapeHtml(photo.location)}</span>
+                <h3 class="font-display text-lg font-bold text-ivory-50 mt-0.5 leading-snug">${escapeHtml(photo.title)}</h3>
+                <p class="text-xs text-ivory-200/80 mt-1.5 leading-relaxed">${escapeHtml(photo.caption)}</p>
+              </div>
+              <div class="pt-3 border-t border-ivory-100/10 flex items-center justify-between gap-2">
+                <button onclick="openDarsanaLightbox(${fullIdx})" class="text-xs font-bold text-temple-400 hover:underline">
+                  View Full Darśana &rarr;
+                </button>
+                <button onclick="setGalleryPhotoOnAltar(${fullIdx})" class="px-3 py-1 rounded-lg bg-cosmic-800 hover:bg-temple-500 hover:text-cosmic-950 text-ivory-200 text-[11px] font-bold border border-ivory-100/15 transition">
+                  🪔 Set on Altar
+                </button>
+              </div>
+            </figcaption>
+          </figure>
+        `;
+      }).join('');
+    }
+
+    function openDarsanaLightbox(idx) {
+      activeLightboxIndex = idx;
+      const photo = darsanaPhotos[idx];
+      if (!photo) return;
+      const imgEl = document.getElementById('lightboxPhotoImg');
+      imgEl.onerror = function() {
+        this.onerror = null;
+        this.src = photo.fallbackUrl;
+      };
+      imgEl.src = photo.localPath;
+      imgEl.alt = photo.title;
+      document.getElementById('lightboxPhotoMeta').textContent = `${photo.category} • ${photo.year} • ${photo.location}`;
+      document.getElementById('lightboxPhotoTitle').textContent = photo.title;
+      document.getElementById('lightboxPhotoCaption').textContent = photo.caption;
+      document.getElementById('darsanaLightboxModal').classList.remove('hidden');
+    }
+
+    function closeDarsanaLightbox() {
+      document.getElementById('darsanaLightboxModal').classList.add('hidden');
+    }
+
+    function stepLightboxPhoto(delta) {
+      const nextIdx = (activeLightboxIndex + delta + darsanaPhotos.length) % darsanaPhotos.length;
+      openDarsanaLightbox(nextIdx);
+    }
+
+    function setGalleryPhotoOnAltar(idx) {
+      const photo = darsanaPhotos[idx];
+      if (!photo) return;
+      const probe = new Image();
+      probe.onload = () => applyPortraitDataUrl(photo.localPath);
+      probe.onerror = () => applyPortraitDataUrl(photo.fallbackUrl);
+      probe.src = photo.localPath;
+      showToast(`Placed “${photo.title}” onto the Sanctuary Altar.`);
+      document.getElementById('sanctuary-top').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setLightboxPhotoAsAltar() {
+      closeDarsanaLightbox();
+      setGalleryPhotoOnAltar(activeLightboxIndex);
     }
 
     // LOCAL PORTRAIT FILE UPLOAD
@@ -1816,6 +2013,56 @@
       document.body.removeChild(ta);
     }
 
+    // ADMIN DELETE OFFERING FLOW
+    function promptDeleteCurrentOffering() {
+      const item = offerings.find(o => String(o.id) === String(selectedNodeId));
+      if (!item) return;
+      document.getElementById('deleteTargetSummary').textContent =
+        `You are about to remove the offering by “${item.name}” (${item.city}, ${item.country}).`;
+      document.getElementById('adminPasscodeInput').value = '';
+      document.getElementById('adminDeleteModal').classList.remove('hidden');
+    }
+
+    function closeAdminDeleteModal() {
+      document.getElementById('adminDeleteModal').classList.add('hidden');
+    }
+
+    async function confirmDeleteCurrentOffering() {
+      const entered = (document.getElementById('adminPasscodeInput')?.value || '').trim();
+      if (entered !== ADMIN_PASSCODE) {
+        showToast('Incorrect Admin Passcode.');
+        return;
+      }
+
+      const item = offerings.find(o => String(o.id) === String(selectedNodeId));
+      if (!item) {
+        closeAdminDeleteModal();
+        return;
+      }
+
+      if (cloudSyncEnabled && db && currentUser && item.isCloud) {
+        try {
+          const itemRef = doc(db, 'artifacts', appId, 'public', 'data', 'offerings', String(item.id));
+          await deleteDoc(itemRef);
+          closeAdminDeleteModal();
+          showToast('Offering permanently deleted from the global Mandala.');
+          return;
+        } catch (err) {
+          console.error('Cloud delete error:', err);
+          showToast('Could not delete from Firestore—check Firestore rules.');
+          return;
+        }
+      }
+
+      // Remove from local / built-in list in memory
+      offerings = offerings.filter(o => String(o.id) !== String(item.id));
+      selectedNodeId = offerings.length > 0 ? offerings[0].id : null;
+      closeAdminDeleteModal();
+      renderMandalaNodes();
+      renderChronicleGrid();
+      showToast('Offering removed from the Mandala.');
+    }
+
     // EXPORT & DEPLOYMENT UTILITIES
     function downloadStandaloneHtml() {
       try {
@@ -1871,12 +2118,21 @@
     window.hideNodeTooltip = hideNodeTooltip;
     window.offerPushpanjaliToCurrent = offerPushpanjaliToCurrent;
     window.copyCurrentOfferingText = copyCurrentOfferingText;
+    window.promptDeleteCurrentOffering = promptDeleteCurrentOffering;
+    window.closeAdminDeleteModal = closeAdminDeleteModal;
+    window.confirmDeleteCurrentOffering = confirmDeleteCurrentOffering;
     window.stepSelectedNode = stepSelectedNode;
     window.handleMandalaSubmission = handleMandalaSubmission;
     window.clearDraftFields = clearDraftFields;
     window.selectTimelineEra = selectTimelineEra;
     window.openBookExcerpt = openBookExcerpt;
     window.closeBookExcerptModal = closeBookExcerptModal;
+    window.filterGalleryCategory = filterGalleryCategory;
+    window.openDarsanaLightbox = openDarsanaLightbox;
+    window.closeDarsanaLightbox = closeDarsanaLightbox;
+    window.stepLightboxPhoto = stepLightboxPhoto;
+    window.setGalleryPhotoOnAltar = setGalleryPhotoOnAltar;
+    window.setLightboxPhotoAsAltar = setLightboxPhotoAsAltar;
 
     // UTILITIES
     function scrollToInscribe() {
