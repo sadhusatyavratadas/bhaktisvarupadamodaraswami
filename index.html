@@ -662,17 +662,14 @@
           </div>
 
           <!-- Reader Footer Actions -->
-          <div id="readerActionsBar" class="hidden mt-6 pt-4 border-t border-ivory-100/10 flex flex-wrap items-center justify-between gap-3">
+          <div class="mt-6 pt-4 border-t border-ivory-100/10 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
               <button onclick="offerPushpanjaliToCurrent()" class="px-4 py-2 rounded-xl bg-lotus-500/15 hover:bg-lotus-500/25 border border-lotus-400/40 text-lotus-400 text-xs font-bold flex items-center gap-1.5 transition active:scale-95">
                 <span>🌺 Offer Puṣpāñjali</span>
-                <span id="readerPushpanjaliCount" class="px-2 py-0.5 rounded-full bg-cosmic-950 text-ivory-50">1</span>
+                <span id="readerPushpanjaliCount" class="px-2 py-0.5 rounded-full bg-cosmic-950 text-ivory-50">48</span>
               </button>
               <button onclick="copyCurrentOfferingText()" class="px-3 py-2 rounded-xl bg-cosmic-800 hover:bg-cosmic-700 border border-ivory-100/15 text-ivory-200 text-xs font-semibold transition">
                 Copy
-              </button>
-              <button onclick="promptDeleteCurrentOffering()" class="px-3 py-2 rounded-xl bg-cosmic-800 hover:bg-rose-950/70 border border-ivory-100/10 hover:border-lotus-400/40 text-ivory-200/70 hover:text-lotus-400 text-xs font-semibold transition" title="Admin: Remove offering">
-                Delete
               </button>
             </div>
 
@@ -956,34 +953,10 @@
     </div>
   </div>
 
-  <!-- ADMIN DELETE OFFERING MODAL (No browser alert/confirm used) -->
-  <div id="adminDeleteModal" class="hidden fixed inset-0 z-50 bg-cosmic-950/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="glass-panel rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative space-y-4">
-      <button onclick="closeAdminDeleteModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cosmic-800 hover:bg-cosmic-700 text-ivory-100 flex items-center justify-center text-xs font-bold">
-        ✕
-      </button>
-      <span class="text-xs font-bold uppercase tracking-widest text-lotus-400">Sanctuary Moderation</span>
-      <h3 class="font-display text-xl font-bold text-ivory-50">Remove Offering from Mandala</h3>
-      <p id="deleteTargetSummary" class="text-xs text-ivory-200/80 leading-relaxed"></p>
-      <div>
-        <label class="block text-[11px] font-bold uppercase tracking-wider text-ivory-200 mb-1.5">Enter Admin Passcode</label>
-        <input id="adminPasscodeInput" type="password" placeholder="Enter passcode" class="w-full px-3.5 py-2.5 rounded-xl bg-cosmic-900 border border-ivory-100/15 focus:border-lotus-400 focus:outline-none text-sm text-ivory-50" />
-      </div>
-      <div class="flex items-center justify-end gap-2 pt-2">
-        <button type="button" onclick="closeAdminDeleteModal()" class="px-4 py-2 rounded-xl bg-cosmic-800 text-ivory-200 text-xs font-semibold">
-          Cancel
-        </button>
-        <button type="button" onclick="confirmDeleteCurrentOffering()" class="px-4 py-2 rounded-xl bg-lotus-600 hover:bg-lotus-500 text-white text-xs font-bold shadow-lg transition">
-          Confirm Delete
-        </button>
-      </div>
-    </div>
-  </div>
-
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =========================================================================
     // CLOUD SYNC CONFIGURATION (Paste your own Firebase web config below when
@@ -997,10 +970,6 @@
       messagingSenderId: "742665947275",
       appId: "1:742665947275:web:4fc7bfd89eab235c57ec8e",
       measurementId: "G-958F4ZQJ0B"
-    };
-
-    // Change this passcode to your own private admin PIN before pushing to GitHub
-    const ADMIN_PASSCODE = "108";
 
     // Curated Darśana Photos (loads from local photos/ folder if added to your repo, with Wikimedia/archival fallbacks)
     const darsanaPhotos = [
@@ -2013,56 +1982,6 @@
       document.body.removeChild(ta);
     }
 
-    // ADMIN DELETE OFFERING FLOW
-    function promptDeleteCurrentOffering() {
-      const item = offerings.find(o => String(o.id) === String(selectedNodeId));
-      if (!item) return;
-      document.getElementById('deleteTargetSummary').textContent =
-        `You are about to remove the offering by “${item.name}” (${item.city}, ${item.country}).`;
-      document.getElementById('adminPasscodeInput').value = '';
-      document.getElementById('adminDeleteModal').classList.remove('hidden');
-    }
-
-    function closeAdminDeleteModal() {
-      document.getElementById('adminDeleteModal').classList.add('hidden');
-    }
-
-    async function confirmDeleteCurrentOffering() {
-      const entered = (document.getElementById('adminPasscodeInput')?.value || '').trim();
-      if (entered !== ADMIN_PASSCODE) {
-        showToast('Incorrect Admin Passcode.');
-        return;
-      }
-
-      const item = offerings.find(o => String(o.id) === String(selectedNodeId));
-      if (!item) {
-        closeAdminDeleteModal();
-        return;
-      }
-
-      if (cloudSyncEnabled && db && currentUser && item.isCloud) {
-        try {
-          const itemRef = doc(db, 'artifacts', appId, 'public', 'data', 'offerings', String(item.id));
-          await deleteDoc(itemRef);
-          closeAdminDeleteModal();
-          showToast('Offering permanently deleted from the global Mandala.');
-          return;
-        } catch (err) {
-          console.error('Cloud delete error:', err);
-          showToast('Could not delete from Firestore—check Firestore rules.');
-          return;
-        }
-      }
-
-      // Remove from local / built-in list in memory
-      offerings = offerings.filter(o => String(o.id) !== String(item.id));
-      selectedNodeId = offerings.length > 0 ? offerings[0].id : null;
-      closeAdminDeleteModal();
-      renderMandalaNodes();
-      renderChronicleGrid();
-      showToast('Offering removed from the Mandala.');
-    }
-
     // EXPORT & DEPLOYMENT UTILITIES
     function downloadStandaloneHtml() {
       try {
@@ -2118,9 +2037,6 @@
     window.hideNodeTooltip = hideNodeTooltip;
     window.offerPushpanjaliToCurrent = offerPushpanjaliToCurrent;
     window.copyCurrentOfferingText = copyCurrentOfferingText;
-    window.promptDeleteCurrentOffering = promptDeleteCurrentOffering;
-    window.closeAdminDeleteModal = closeAdminDeleteModal;
-    window.confirmDeleteCurrentOffering = confirmDeleteCurrentOffering;
     window.stepSelectedNode = stepSelectedNode;
     window.handleMandalaSubmission = handleMandalaSubmission;
     window.clearDraftFields = clearDraftFields;
