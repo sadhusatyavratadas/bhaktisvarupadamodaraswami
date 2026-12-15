@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-<meta name="google-site-verification" googlef248c0740e98b614.html />
+  <meta name="google-site-verification" googlef248c0740e98b614.html />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Luminous Synthesis — Living Mandala of Gratitude to His Divine Grace Bhaktisvarupa Damodara Swami</title>
   <meta name="description" content="Offerings, Vyasa-Puja homages, and reflections honoring His Divine Grace Bhaktisvarupa Damodara Swami (Dr. Thoudam Damodara Singh), founder of the Bhaktivedanta Institute." />
@@ -589,8 +589,27 @@
       font-size: 1.28rem;
       line-height: 1.72;
       color: var(--text-ivory);
-      margin: 14px 0 18px;
+      margin: 14px 0 12px;
       white-space: pre-line;
+    }
+    .read-more-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 14px;
+      transition: all 0.2s;
+    }
+    .read-more-trigger:hover {
+      background: rgba(251, 191, 36, 0.26);
+      transform: translateY(-1px);
     }
     .reader-author {
       border-top: 1px solid var(--border-subtle);
@@ -605,7 +624,7 @@
     /* Chronicle Grid View */
     .grid-view {
       display: none;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 18px;
     }
     .grid-view.active { display: grid; }
@@ -614,7 +633,9 @@
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
       padding: 20px;
-      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       transition: transform 0.2s, border-color 0.2s;
     }
     .offering-card:hover {
@@ -777,11 +798,11 @@
       resize: vertical;
     }
 
-    /* Modal & Toast */
+    /* Full Offering & Info Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 6, 16, 0.84);
+      background: rgba(3, 6, 16, 0.86);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -794,24 +815,38 @@
       background: #0F1733;
       border: 1px solid var(--border-gold);
       border-radius: 22px;
-      max-width: 640px;
+      max-width: 720px;
       width: 100%;
-      padding: 26px;
+      padding: 30px 28px;
       position: relative;
       max-height: 88vh;
       overflow-y: auto;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
     }
     .modal-close {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 16px;
+      right: 16px;
       background: rgba(255,255,255,0.08);
-      border: none;
+      border: 1px solid var(--border-subtle);
       color: var(--text-ivory);
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .modal-offering-scroll {
+      background: rgba(7, 11, 25, 0.7);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 22px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.32rem;
+      line-height: 1.78;
+      color: var(--text-ivory);
+      margin: 16px 0 20px;
+      white-space: pre-line;
     }
 
     .toast {
@@ -961,7 +996,7 @@
             <div class="section-kicker">INTERACTIVE YANTRA OF DEVOTION</div>
             <h2 class="section-title">THE LIVING SACRED MANDALA</h2>
             <p class="section-desc">
-              Three concentric orbits unite the dimensions of Sripada Maharaja’s mission. Select any luminous node on the mandala to read the offering, or filter by sacred pillar.
+              Three concentric orbits unite the dimensions of Sripada Maharaja’s mission. Select any luminous node on the mandala to preview the offering, or click “Read Full Offering” to open the complete homage.
             </p>
           </div>
 
@@ -1044,6 +1079,12 @@
 
               <div class="reader-quote-box" id="readerText">
                 “Offer your heartfelt prayer, remembrance, or Vyāsa-Pūjā homage to His Divine Grace Bhaktisvarupa Damodara Swami below. Each offering weaves a new point of light into this living mandala.”
+              </div>
+
+              <div id="readerMoreWrap" style="display:none;">
+                <button type="button" class="read-more-trigger" id="readerReadMoreBtn">
+                  📖 Read Full Offering →
+                </button>
               </div>
             </div>
 
@@ -1200,7 +1241,7 @@
     </div>
   </footer>
 
-  <!-- Modal -->
+  <!-- Full Offering & Info Modal -->
   <div class="modal-backdrop" id="infoModal">
     <div class="modal-box">
       <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">✕</button>
@@ -1228,6 +1269,8 @@
     const LOCAL_OFFERINGS_KEY = "luminous_synthesis_offerings_v3";
     const LOCAL_DRAFT_KEY = "luminous_synthesis_draft_v3";
     const LOCAL_DIYA_KEY = "luminous_synthesis_diyas_v3";
+    const READER_PREVIEW_LIMIT = 320;
+    const GRID_PREVIEW_LIMIT = 180;
 
     const pillarStyles = {
       bhakti: { label: "Bhakti & Guru-Niṣṭhā", color: "#FBBF24", radius: 95 },
@@ -1390,6 +1433,116 @@
       return safe.replace(new RegExp(`(${escapedQ})`, "gi"), '<mark class="hl">$1</mark>');
     }
 
+    function truncateCleanly(text, limit) {
+      const clean = String(text || "").trim();
+      if (clean.length <= limit) return { preview: clean, isTruncated: false };
+      const cut = clean.slice(0, limit);
+      const lastSpace = cut.lastIndexOf(" ");
+      return {
+        preview: (lastSpace > limit * 0.6 ? cut.slice(0, lastSpace) : cut) + "…",
+        isTruncated: true
+      };
+    }
+
+    function getLanguageFontClass(lang) {
+      if (lang === "Sanskrit" || lang === "Hindi") return "font-devanagari";
+      if (lang === "Bengali") return "font-bengali";
+      if (lang === "Telugu") return "font-telugu";
+      return "";
+    }
+
+    // Merge incoming cloud offerings with existing local offerings without ever wiping or duplicating
+    function mergeOfferingsSafely(cloudItems) {
+      const mergedMap = new Map();
+      const cloudSignatures = new Set();
+
+      cloudItems.forEach((item) => {
+        mergedMap.set(item.id, item);
+        const sig = `${(item.name || "").trim().toLowerCase()}|${item.createdAtMs || 0}`;
+        cloudSignatures.add(sig);
+      });
+
+      offerings.forEach((existing) => {
+        if (mergedMap.has(existing.id)) return;
+        const sig = `${(existing.name || "").trim().toLowerCase()}|${existing.createdAtMs || 0}`;
+        // Skip temporary local-* record if its synced Firestore counterpart is already in cloudItems
+        if (String(existing.id).startsWith("local-") && cloudSignatures.has(sig)) return;
+        mergedMap.set(existing.id, existing);
+      });
+
+      const merged = Array.from(mergedMap.values());
+      merged.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+      return merged;
+    }
+
+    function openFullOfferingModal(item) {
+      if (!item) return;
+      const pStyle = pillarStyles[item.pillar] || pillarStyles.bhakti;
+      const displayName = item.spiritualName
+        ? `${item.spiritualName} (${item.name})`
+        : item.name;
+      const fontClass = getLanguageFontClass(item.language);
+
+      document.getElementById("modalContent").innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-right:36px; margin-bottom:12px;">
+          <span class="pillar-badge">🪷 ${escapeHtml(pStyle.label)}</span>
+          <span style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(item.language || "English")} • ${escapeHtml(item.occasion || "Śrī Vyāsa-Pūjā")}</span>
+        </div>
+        <h3 style="font-family:'Cinzel', serif; font-size:1.35rem; color:var(--gold-soft); margin-bottom:4px;">
+          Offering by ${escapeHtml(displayName)}
+        </h3>
+        <p style="font-size:0.84rem; color:var(--text-muted);">
+          ${escapeHtml(item.city)}
+        </p>
+        <div class="modal-offering-scroll ${fontClass}">${escapeHtml(item.message)}</div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-top:1px solid var(--border-subtle); padding-top:14px;">
+          <span style="font-size:0.82rem; color:var(--gold-soft);">
+            — ${escapeHtml(displayName)}, ${escapeHtml(item.city)}
+          </span>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" id="modalPushBtn">
+              🌸 Puṣpāñjali (<span id="modalPushCount">${item.pushpanjali || 0}</span>)
+            </button>
+            <button type="button" class="btn btn-gold btn-sm" id="modalCopyBtn">
+              📋 Copy Offering
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("infoModal").classList.add("open");
+
+      document.getElementById("modalPushBtn").addEventListener("click", async () => {
+        item.pushpanjali = (item.pushpanjali || 0) + 1;
+        document.getElementById("modalPushCount").textContent = item.pushpanjali;
+        if (selectedOfferingId === item.id) {
+          document.getElementById("pushpanjaliCount").textContent = item.pushpanjali;
+        }
+        saveLocalOfferings();
+        renderGridView();
+        showToast("🌸 Puṣpāñjali flower blessing added");
+
+        if (isCloudConnected && db && item.id && !String(item.id).startsWith("local-")) {
+          try {
+            await updateDoc(doc(db, "artifacts", appId, "public", "data", "offerings", item.id), { pushpanjali: increment(1) });
+          } catch {}
+        }
+      });
+
+      document.getElementById("modalCopyBtn").addEventListener("click", async () => {
+        const textToCopy = `${item.message}\n\n— ${displayName} (${item.city})`;
+        const ta = document.createElement("textarea");
+        ta.value = textToCopy;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("📋 Complete offering copied to clipboard");
+        } catch {}
+        document.body.removeChild(ta);
+      });
+    }
+
     function loadLocalOfferings() {
       try {
         const saved = JSON.parse(localStorage.getItem(LOCAL_OFFERINGS_KEY) || "[]");
@@ -1408,6 +1561,7 @@
 
     async function initCloudSync() {
       const pillText = document.getElementById("syncStatusText");
+      loadLocalOfferings();
 
       let config = null;
       if (typeof __firebase_config !== "undefined" && __firebase_config) {
@@ -1418,7 +1572,6 @@
 
       if (!config) {
         pillText.textContent = "LOCAL SANCTUARY MODE";
-        loadLocalOfferings();
         return;
       }
 
@@ -1440,13 +1593,14 @@
 
           const offeringsCol = collection(db, "artifacts", appId, "public", "data", "offerings");
           onSnapshot(offeringsCol, (snap) => {
-            const list = [];
-            snap.forEach((docSnap) => list.push({ id: docSnap.id, ...docSnap.data() }));
-            list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-            offerings = list;
+            const cloudList = [];
+            snap.forEach((docSnap) => cloudList.push({ id: docSnap.id, ...docSnap.data() }));
+            offerings = mergeOfferingsSafely(cloudList);
             saveLocalOfferings();
             renderAll();
-          }, () => loadLocalOfferings());
+          }, (err) => {
+            console.warn("Cloud listener error:", err);
+          });
 
           const metaDoc = doc(db, "artifacts", appId, "public", "data", "meta", "counters");
           onSnapshot(metaDoc, (docSnap) => {
@@ -1454,11 +1608,10 @@
               diyaCount = docSnap.data().diyas;
               document.getElementById("statDiyas").textContent = diyaCount;
             }
-          });
+          }, () => {});
         });
       } catch {
         pillText.textContent = "LOCAL SANCTUARY MODE";
-        loadLocalOfferings();
       }
     }
 
@@ -1557,6 +1710,8 @@
       const titleEl = document.getElementById("readerTitle");
       const subheadEl = document.getElementById("readerSubhead");
       const textEl = document.getElementById("readerText");
+      const moreWrap = document.getElementById("readerMoreWrap");
+      const moreBtn = document.getElementById("readerReadMoreBtn");
       const authorEl = document.getElementById("readerAuthor");
       const locEl = document.getElementById("readerLocation");
       const actionsEl = document.getElementById("readerActions");
@@ -1568,7 +1723,9 @@
         langDate.textContent = "Awaiting First Offering";
         titleEl.textContent = "THE MANDALA AWAITS YOUR HOMAGE";
         subheadEl.textContent = "Inscribe the first offering below to ignite the first star-lotus on the Mandala";
+        textEl.className = "reader-quote-box";
         textEl.textContent = "“Offer your heartfelt prayer, remembrance, or Vyāsa-Pūjā homage to His Divine Grace Bhaktisvarupa Damodara Swami below. Each offering weaves a new point of light into this living mandala.”";
+        moreWrap.style.display = "none";
         authorEl.textContent = "Offerings Sanctuary";
         locEl.textContent = "Imphal • Vrindavan • Global Sangha";
         actionsEl.style.display = "none";
@@ -1586,11 +1743,13 @@
       titleEl.textContent = `OFFERING BY ${displayName.toUpperCase()}`;
       subheadEl.textContent = `${current.city} • ${pStyle.label}`;
 
-      textEl.className = "reader-quote-box";
-      if (current.language === "Sanskrit" || current.language === "Hindi") textEl.classList.add("font-devanagari");
-      if (current.language === "Bengali") textEl.classList.add("font-bengali");
-      if (current.language === "Telugu") textEl.classList.add("font-telugu");
-      textEl.textContent = current.message;
+      const { preview, isTruncated } = truncateCleanly(current.message, READER_PREVIEW_LIMIT);
+      textEl.className = `reader-quote-box ${getLanguageFontClass(current.language)}`;
+      textEl.textContent = preview;
+
+      moreWrap.style.display = "block";
+      moreBtn.textContent = isTruncated ? "📖 Read Full Offering →" : "📖 Open Full Manuscript View →";
+      moreBtn.onclick = () => openFullOfferingModal(current);
 
       authorEl.textContent = displayName;
       locEl.textContent = current.city;
@@ -1618,32 +1777,53 @@
       grid.innerHTML = list.map((item) => {
         const pStyle = pillarStyles[item.pillar] || pillarStyles.bhakti;
         const displayName = item.spiritualName ? `${item.spiritualName} (${item.name})` : item.name;
+        const { preview } = truncateCleanly(item.message, GRID_PREVIEW_LIMIT);
+        const fontClass = getLanguageFontClass(item.language);
         return `
           <article class="offering-card" data-id="${escapeHtml(item.id)}">
-            <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:10px;">
-              <span class="pillar-badge">${escapeHtml(pStyle.label)}</span>
-              <span style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(item.language || "English")}</span>
-            </div>
-            <p style="font-family:'Cormorant Garamond', serif; font-size:1.15rem; color:var(--text-ivory); margin-bottom:12px;">
-              ${highlightMatch(item.message.slice(0, 220) + (item.message.length > 220 ? "…" : ""), searchQuery.trim())}
-            </p>
-            <div style="border-top:1px solid var(--border-subtle); padding-top:10px; display:flex; justify-content:space-between; align-items:center; font-size:0.8rem;">
-              <div>
-                <strong style="color:var(--gold-soft); display:block;">${highlightMatch(displayName, searchQuery.trim())}</strong>
-                <span style="color:var(--text-muted);">${highlightMatch(item.city, searchQuery.trim())}</span>
+            <div>
+              <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:10px;">
+                <span class="pillar-badge">${escapeHtml(pStyle.label)}</span>
+                <span style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(item.language || "English")}</span>
               </div>
-              <span style="color:var(--gold-bright);">🌸 ${item.pushpanjali || 0}</span>
+              <p class="${fontClass}" style="font-family:'Cormorant Garamond', serif; font-size:1.18rem; color:var(--text-ivory); margin-bottom:12px;">
+                ${highlightMatch(preview, searchQuery.trim())}
+              </p>
+            </div>
+            <div>
+              <button type="button" class="read-more-trigger grid-read-more-btn" data-id="${escapeHtml(item.id)}" style="margin-bottom:12px;">
+                📖 Read Full Offering →
+              </button>
+              <div style="border-top:1px solid var(--border-subtle); padding-top:10px; display:flex; justify-content:space-between; align-items:center; font-size:0.8rem;">
+                <div>
+                  <strong style="color:var(--gold-soft); display:block;">${highlightMatch(displayName, searchQuery.trim())}</strong>
+                  <span style="color:var(--text-muted);">${highlightMatch(item.city, searchQuery.trim())}</span>
+                </div>
+                <span style="color:var(--gold-bright);">🌸 ${item.pushpanjali || 0}</span>
+              </div>
             </div>
           </article>
         `;
       }).join("");
 
+      grid.querySelectorAll(".grid-read-more-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const item = offerings.find((o) => o.id === btn.dataset.id);
+          if (item) {
+            selectedOfferingId = item.id;
+            openFullOfferingModal(item);
+          }
+        });
+      });
+
       grid.querySelectorAll(".offering-card[data-id]").forEach((card) => {
         card.addEventListener("click", () => {
-          selectedOfferingId = card.dataset.id;
-          switchView("mandala");
-          renderMandalaNodes();
-          renderReader();
+          const item = offerings.find((o) => o.id === card.dataset.id);
+          if (item) {
+            selectedOfferingId = item.id;
+            openFullOfferingModal(item);
+          }
         });
       });
     }
@@ -1841,7 +2021,6 @@
       document.getElementById("draftIndicator").textContent = "Draft saved on device ✓";
     }
 
-    // Gentle orbit animation
     setInterval(() => {
       if (!orbitPaused && offerings.length > 0) {
         orbitAngleOffset += 0.004;
@@ -1849,7 +2028,6 @@
       }
     }, 60);
 
-    // Event bindings
     document.getElementById("lightDiyaBtn").addEventListener("click", lightSacredDiya);
     document.getElementById("altarDiyaTap").addEventListener("click", lightSacredDiya);
 
@@ -1895,20 +2073,26 @@
       renderGridView();
       showToast("🌸 Puṣpāñjali flower blessing added");
 
-      if (isCloudConnected && db && current.id) {
+      if (isCloudConnected && db && current.id && !String(current.id).startsWith("local-")) {
         try {
           await updateDoc(doc(db, "artifacts", appId, "public", "data", "offerings", current.id), { pushpanjali: increment(1) });
         } catch {}
       }
     });
 
-    document.getElementById("copyOfferingBtn").addEventListener("click", async () => {
+    document.getElementById("copyOfferingBtn").addEventListener("click", () => {
       const current = offerings.find((o) => o.id === selectedOfferingId);
       if (!current) return;
+      const textToCopy = `${current.message}\n\n— ${current.spiritualName || current.name} (${current.city})`;
+      const ta = document.createElement("textarea");
+      ta.value = textToCopy;
+      document.body.appendChild(ta);
+      ta.select();
       try {
-        await navigator.clipboard.writeText(`${current.message}\n\n— ${current.spiritualName || current.name} (${current.city})`);
+        document.execCommand("copy");
         showToast("📋 Offering copied to clipboard");
       } catch {}
+      document.body.removeChild(ta);
     });
 
     document.querySelectorAll("#eraTabs .era-tab").forEach((tab) => {
@@ -1925,8 +2109,9 @@
 
     document.getElementById("offeringForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const tempId = "local-" + Date.now();
       const newOffering = {
-        id: "local-" + Date.now(),
+        id: tempId,
         name: document.getElementById("inputName").value.trim(),
         spiritualName: document.getElementById("inputSpiritualName").value.trim(),
         city: document.getElementById("inputCity").value.trim(),
@@ -1940,15 +2125,17 @@
 
       if (!newOffering.name || !newOffering.city || !newOffering.message) return;
 
-      offerings.unshift(newOffering);
-      selectedOfferingId = newOffering.id;
+      // Append to existing offerings array without overwriting any previous entries
+      offerings = [newOffering, ...offerings];
+      selectedOfferingId = tempId;
       saveLocalOfferings();
+
       localStorage.removeItem(LOCAL_DRAFT_KEY);
       e.target.reset();
       document.getElementById("inputYear").value = "Śrī Vyāsa-Pūjā 2026";
       renderAll();
       playTempleChime();
-      showToast("🪷 Your offering now shines in the Sacred Mandala!");
+      showToast(`🪷 Offering #${offerings.length} added to the Sacred Mandala!`);
       document.getElementById("mandala").scrollIntoView({ behavior: "smooth" });
 
       if (isCloudConnected && db) {
@@ -1958,8 +2145,15 @@
             ...payload,
             createdAt: serverTimestamp()
           });
-          selectedOfferingId = docRef.id;
-        } catch {}
+          // Update the in-memory item ID cleanly to match Firestore without losing any existing offerings
+          offerings = offerings.map((o) => (o.id === tempId ? { ...o, id: docRef.id } : o));
+          if (selectedOfferingId === tempId) {
+            selectedOfferingId = docRef.id;
+          }
+          saveLocalOfferings();
+        } catch (err) {
+          console.warn("Cloud write pending, kept locally:", err);
+        }
       }
     });
 
