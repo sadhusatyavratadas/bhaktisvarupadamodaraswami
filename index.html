@@ -511,6 +511,50 @@
       color: #070B19;
     }
 
+    /* Side Navigation Keys beside Mandala Orbit Toggle */
+    .mandala-controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .side-nav-keys {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0B1229;
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 3px 6px;
+    }
+    .side-key-btn {
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      color: var(--gold-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .side-key-btn:hover:not(:disabled) {
+      background: var(--gold-bright);
+      color: #070B19;
+    }
+    .side-key-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+    .offering-index-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      padding: 0 8px;
+      min-width: 48px;
+      text-align: center;
+    }
+
     /* Mandala + Reader Stage */
     .mandala-stage {
       display: grid;
@@ -996,13 +1040,21 @@
             <div class="section-kicker">INTERACTIVE YANTRA OF DEVOTION</div>
             <h2 class="section-title">THE LIVING SACRED MANDALA</h2>
             <p class="section-desc">
-              Three concentric orbits unite the dimensions of Sripada Maharaja’s mission. Select any luminous node on the mandala to preview the offering, or click “Read Full Offering” to open the complete homage.
+              Three concentric orbits unite the dimensions of Sripada Maharaja’s mission. Select any luminous node on the mandala or use the Previous / Next keys to browse offerings, then click “Read Full Offering” to open the complete homage.
             </p>
           </div>
 
-          <div class="view-toggle" role="tablist">
-            <button type="button" class="active" id="btnMandalaView">☀️ Mandala Orbit</button>
-            <button type="button" id="btnGridView">📜 Chronicle Grid</button>
+          <div class="mandala-controls-right">
+            <div class="side-nav-keys" id="topSideNavKeys" aria-label="Cycle through offerings">
+              <button type="button" class="side-key-btn" id="topPrevOfferingBtn" title="Previous Offering">← Prev</button>
+              <span class="offering-index-pill" id="topOfferingIndex">0 / 0</span>
+              <button type="button" class="side-key-btn" id="topNextOfferingBtn" title="Next Offering">Next →</button>
+            </div>
+
+            <div class="view-toggle" role="tablist">
+              <button type="button" class="active" id="btnMandalaView">☀️ Mandala Orbit</button>
+              <button type="button" id="btnGridView">📜 Chronicle Grid</button>
+            </div>
           </div>
         </div>
 
@@ -1094,7 +1146,12 @@
                 <span style="font-size:0.8rem; color:var(--text-muted);" id="readerLocation">Imphal • Vrindavan • Global Sangha</span>
               </div>
 
-              <div id="readerActions" style="display:none; gap:8px;">
+              <div id="readerActions" style="display:none; flex-wrap:wrap; align-items:center; gap:8px;">
+                <div class="side-nav-keys" aria-label="Reader offering navigation">
+                  <button type="button" class="side-key-btn" id="readerPrevBtn" title="Previous Offering">← Prev</button>
+                  <span class="offering-index-pill" id="readerOfferingIndex">1 / 1</span>
+                  <button type="button" class="side-key-btn" id="readerNextBtn" title="Next Offering">Next →</button>
+                </div>
                 <button type="button" class="btn btn-outline btn-sm" id="pushpanjaliBtn">
                   🌸 Puṣpāñjali (<span id="pushpanjaliCount">0</span>)
                 </button>
@@ -1404,6 +1461,7 @@
     let languageFilter = "all";
     let diyaCount = Number(localStorage.getItem(LOCAL_DIYA_KEY) || 108);
     let orbitPaused = false;
+    let orbitHoverPaused = false;
     let orbitAngleOffset = 0;
 
     let db = null;
@@ -1626,9 +1684,40 @@
       });
     }
 
+    function updateSideNavControls() {
+      const list = getFilteredOfferings();
+      const total = list.length;
+      const currentIdx = list.findIndex((o) => o.id === selectedOfferingId);
+      const displayIdx = total === 0 ? 0 : (currentIdx >= 0 ? currentIdx + 1 : 1);
+      const label = `${displayIdx} / ${total}`;
+
+      const topIndex = document.getElementById("topOfferingIndex");
+      const readerIndex = document.getElementById("readerOfferingIndex");
+      if (topIndex) topIndex.textContent = label;
+      if (readerIndex) readerIndex.textContent = label;
+
+      const disableNav = total <= 1;
+      ["topPrevOfferingBtn", "topNextOfferingBtn", "readerPrevBtn", "readerNextBtn"].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.disabled = disableNav;
+      });
+    }
+
+    function stepSelectedOffering(delta) {
+      const list = getFilteredOfferings();
+      if (list.length === 0) return;
+      const currentIdx = list.findIndex((o) => o.id === selectedOfferingId);
+      const baseIdx = currentIdx >= 0 ? currentIdx : 0;
+      const nextIdx = (baseIdx + delta + list.length) % list.length;
+      selectedOfferingId = list[nextIdx].id;
+      updateMandalaPositions();
+      renderReader();
+      updateSideNavControls();
+    }
+
+    // Build SVG DOM nodes only when offerings/filters/selection change so clicks never get dropped mid-animation
     function renderMandalaNodes() {
       const group = document.getElementById("mandalaNodesGroup");
-      const ray = document.getElementById("resonanceRay");
       const statusLine = document.getElementById("mandalaStatusLine");
       group.innerHTML = "";
 
@@ -1637,7 +1726,8 @@
         ? "No offerings yet — be the first to inscribe a lotus"
         : `${offerings.length} luminous lotus offering${offerings.length === 1 ? "" : "s"} orbiting the bindu`;
 
-      const filteredIds = new Set(getFilteredOfferings().map((o) => o.id));
+      const filtered = getFilteredOfferings();
+      const filteredIds = new Set(filtered.map((o) => o.id));
       const byPillar = { bhakti: [], manipuri: [], science: [] };
       offerings.forEach((o) => {
         if (byPillar[o.pillar]) byPillar[o.pillar].push(o);
@@ -1645,41 +1735,43 @@
       });
 
       if (offerings.length > 0 && (!selectedOfferingId || !offerings.some((o) => o.id === selectedOfferingId))) {
-        selectedOfferingId = offerings[0].id;
+        selectedOfferingId = (filtered[0] || offerings[0]).id;
       }
 
       Object.entries(byPillar).forEach(([pillarKey, items]) => {
         const style = pillarStyles[pillarKey];
         const count = items.length;
         items.forEach((item, idx) => {
-          const angle = (idx / Math.max(count, 1)) * Math.PI * 2 - Math.PI / 2 + orbitAngleOffset;
-          const cx = 250 + style.radius * Math.cos(angle);
-          const cy = 250 + style.radius * Math.sin(angle);
+          const baseAngle = (idx / Math.max(count, 1)) * Math.PI * 2 - Math.PI / 2;
           const isSelected = item.id === selectedOfferingId;
           const isMatch = filteredIds.has(item.id);
 
-          if (isSelected) {
-            ray.setAttribute("x2", cx.toFixed(1));
-            ray.setAttribute("y2", cy.toFixed(1));
-            ray.setAttribute("stroke", style.color);
-            ray.setAttribute("stroke-opacity", "0.75");
-          }
-
           const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.setAttribute("data-node-id", item.id);
+          g.setAttribute("data-radius", String(style.radius));
+          g.setAttribute("data-base-angle", String(baseAngle));
+          g.setAttribute("data-color", style.color);
           g.style.cursor = "pointer";
-          g.style.opacity = isMatch ? "1" : "0.22";
+          g.style.opacity = isMatch ? "1" : "0.24";
+
+          // Large transparent hit area so both mouse clicks and touch taps register reliably
+          const hitArea = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          hitArea.setAttribute("cx", "0");
+          hitArea.setAttribute("cy", "0");
+          hitArea.setAttribute("r", "18");
+          hitArea.setAttribute("fill", "transparent");
 
           const halo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-          halo.setAttribute("cx", cx.toFixed(1));
-          halo.setAttribute("cy", cy.toFixed(1));
+          halo.setAttribute("cx", "0");
+          halo.setAttribute("cy", "0");
           halo.setAttribute("r", isSelected ? "14" : "9");
           halo.setAttribute("fill", style.color);
-          halo.setAttribute("fill-opacity", isSelected ? "0.35" : "0.18");
+          halo.setAttribute("fill-opacity", isSelected ? "0.38" : "0.2");
 
           const core = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-          core.setAttribute("cx", cx.toFixed(1));
-          core.setAttribute("cy", cy.toFixed(1));
-          core.setAttribute("r", isSelected ? "7.5" : "5.2");
+          core.setAttribute("cx", "0");
+          core.setAttribute("cy", "0");
+          core.setAttribute("r", isSelected ? "7.5" : "5.5");
           core.setAttribute("fill", isSelected ? "#FFFBEB" : style.color);
           core.setAttribute("stroke", style.color);
           core.setAttribute("stroke-width", "2");
@@ -1687,19 +1779,53 @@
           const titleEl = document.createElementNS("http://www.w3.org/2000/svg", "title");
           titleEl.textContent = `${item.spiritualName || item.name} (${item.city})`;
 
+          g.appendChild(hitArea);
           g.appendChild(halo);
           g.appendChild(core);
           g.appendChild(titleEl);
-          g.addEventListener("click", () => {
+
+          g.addEventListener("pointerdown", (ev) => {
+            ev.stopPropagation();
             selectedOfferingId = item.id;
             renderMandalaNodes();
             renderReader();
+            updateSideNavControls();
           });
+
           group.appendChild(g);
         });
       });
 
-      if (offerings.length === 0) {
+      updateMandalaPositions();
+      updateSideNavControls();
+    }
+
+    // Smoothly update transforms without destroying DOM nodes so clicks never fail
+    function updateMandalaPositions() {
+      const group = document.getElementById("mandalaNodesGroup");
+      const ray = document.getElementById("resonanceRay");
+      if (!group || !ray) return;
+
+      let foundSelected = false;
+      const nodes = group.querySelectorAll("g[data-node-id]");
+      nodes.forEach((g) => {
+        const radius = Number(g.getAttribute("data-radius"));
+        const baseAngle = Number(g.getAttribute("data-base-angle"));
+        const angle = baseAngle + orbitAngleOffset;
+        const cx = 250 + radius * Math.cos(angle);
+        const cy = 250 + radius * Math.sin(angle);
+        g.setAttribute("transform", `translate(${cx.toFixed(2)}, ${cy.toFixed(2)})`);
+
+        if (g.getAttribute("data-node-id") === selectedOfferingId) {
+          foundSelected = true;
+          ray.setAttribute("x2", cx.toFixed(2));
+          ray.setAttribute("y2", cy.toFixed(2));
+          ray.setAttribute("stroke", g.getAttribute("data-color") || "#FBBF24");
+          ray.setAttribute("stroke-opacity", "0.78");
+        }
+      });
+
+      if (!foundSelected || offerings.length === 0) {
         ray.setAttribute("stroke-opacity", "0");
       }
     }
@@ -2022,11 +2148,20 @@
     }
 
     setInterval(() => {
-      if (!orbitPaused && offerings.length > 0) {
+      if (!orbitPaused && !orbitHoverPaused && offerings.length > 0) {
         orbitAngleOffset += 0.004;
-        renderMandalaNodes();
+        updateMandalaPositions();
       }
     }, 60);
+
+    const mandalaSvgEl = document.getElementById("mandalaSvg");
+    mandalaSvgEl.addEventListener("mouseenter", () => { orbitHoverPaused = true; });
+    mandalaSvgEl.addEventListener("mouseleave", () => { orbitHoverPaused = false; });
+
+    document.getElementById("topPrevOfferingBtn").addEventListener("click", () => stepSelectedOffering(-1));
+    document.getElementById("topNextOfferingBtn").addEventListener("click", () => stepSelectedOffering(1));
+    document.getElementById("readerPrevBtn").addEventListener("click", () => stepSelectedOffering(-1));
+    document.getElementById("readerNextBtn").addEventListener("click", () => stepSelectedOffering(1));
 
     document.getElementById("lightDiyaBtn").addEventListener("click", lightSacredDiya);
     document.getElementById("altarDiyaTap").addEventListener("click", lightSacredDiya);
